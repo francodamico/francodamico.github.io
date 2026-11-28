@@ -1,0 +1,205 @@
+---
+import Monogram from '../components/Monogram.astro';
+import Icon from '../components/Icon.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ContactBand from '../components/ContactBand.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import { href, type Lang } from '../i18n';
+import { u } from '../i18n/ui';
+import { site } from '../data/site';
+import { degree, courses } from '../data/education';
+import { jobs } from '../data/experience';
+import { projects } from '../data/projects';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === 'es';
+
+const helpDesk = courses.find((c) => c.featured)!;
+const job = jobs[0];
+const currentYear = degree.years.find((y) => y.status === 'in-progress');
+
+const competencies = [
+  { mark: 'N1', key: 'skills', hash: 'support', title: es ? 'Soporte técnico' : 'IT support', text: es ? 'Mesa de ayuda Nivel 1: tickets, diagnóstico, resolución o derivación y cierre.' : 'Tier 1 service desk: tickets, diagnosis, resolution or escalation and closure.' },
+  { mark: 'Py', key: 'skills', hash: 'programming', title: es ? 'Programación' : 'Programming', text: es ? 'Python y Visual Basic .NET: lógica, validaciones y aplicaciones de escritorio.' : 'Python and Visual Basic .NET: logic, validation and desktop apps.' },
+  { mark: 'SQL', key: 'skills', hash: 'databases', title: es ? 'Bases de datos' : 'Databases', text: es ? 'Modelado relacional, SQL y SQLite; Firebase en proyectos propios.' : 'Relational modeling, SQL and SQLite; Firebase in personal projects.' },
+  { mark: 'IA', key: 'ai', hash: undefined, title: es ? 'IA aplicada' : 'Applied AI', text: es ? 'Uso práctico y crítico de IA generativa para desarrollar, probar y documentar.' : 'Practical, critical use of generative AI to build, test and document.' },
+] as const;
+---
+<section class="hero container">
+  <div class="intro">
+    <Monogram size={64} animate class="hero-mark" />
+    <p class="eyebrow" data-reveal>{site.role[lang]}</p>
+    <h1 data-reveal style="--d:1">{site.name}</h1>
+    <p class="focus" data-reveal style="--d:2">
+      {site.focus[lang].map((f, i) => (<>{i > 0 && <span class="sep" aria-hidden="true">·</span>}<span>{f}</span></>))}
+    </p>
+    <p class="lead" data-reveal style="--d:3">{site.summary[lang]}</p>
+    <div class="cta" data-reveal style="--d:4">
+      <a class="btn" href={href('projects', lang)}>{u('seeProjects', lang)} <Icon name="arrow" /></a>
+      <a class="btn btn--ghost" href={href('cv', lang)}><Icon name="download" /> {u('downloadCv', lang)}</a>
+    </div>
+    <ul class="links" data-reveal style="--d:5">
+      <li><a href={href('contact', lang)}><Icon name="mail" /> {u('contact', lang)}</a></li>
+      {site.linkedin && <li><a href={site.linkedin} target="_blank" rel="me noopener"><Icon name="linkedin" /> LinkedIn</a></li>}
+      {site.github && <li><a href={site.github} target="_blank" rel="me noopener"><Icon name="github" /> GitHub</a></li>}
+    </ul>
+  </div>
+
+  <aside class="card quick" data-reveal style="--d:3" aria-labelledby="quick-title">
+    <p id="quick-title" class="quick-title mono">{u('quickProfile', lang)}</p>
+    <dl class="facts">
+      <div>
+        <dt>{u('education', lang)}</dt>
+        <dd>{degree.short[lang]} · {degree.institution}<br /><span class="muted">{currentYear ? (es ? `Cursando ${currentYear.label.es.toLowerCase()}` : `Currently in ${currentYear.label.en.toLowerCase()}`) : degree.period}</span></dd>
+      </div>
+      <div>
+        <dt>{es ? 'Curso' : 'Course'}</dt>
+        <dd>{helpDesk.name[lang]} · UTN <StatusBadge status={helpDesk.status} lang={lang} /><br /><span class="muted">{es ? 'Prácticas de mesa de ayuda Nivel 1' : 'Tier 1 service desk practice'}</span></dd>
+      </div>
+      <div>
+        <dt>{u('experience', lang)}</dt>
+        <dd>{es ? `Supervisión operativa y atención al cliente desde ${job.start}` : `Operations supervision and customer service since ${job.start}`}</dd>
+      </div>
+      <div>
+        <dt>{es ? 'Busco' : 'Seeking'}</dt>
+        <dd>{site.lookingFor[lang].slice(0, 3).join(' · ')}</dd>
+      </div>
+      <div>
+        <dt>{u('availability', lang)}</dt>
+        <dd>{site.availability[lang]}</dd>
+      </div>
+      <div>
+        <dt>{u('languages', lang)}</dt>
+        <dd>{site.languagesSpoken[lang].join(' · ')}</dd>
+      </div>
+    </dl>
+  </aside>
+</section>
+
+<section class="section container" aria-labelledby="comp-title">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">{es ? 'Competencias principales' : 'Core skills'}</p>
+      <h2 id="comp-title">{es ? 'Lo que puedo aportar' : 'What I bring'}</h2>
+    </div>
+    <a class="link-arrow" href={href('skills', lang)}>{es ? 'Todos los conocimientos' : 'All skills'} <Icon name="arrow" /></a>
+  </div>
+  <div class="grid comp">
+    {competencies.map((c, i) => (
+      <article class="card card--link comp-card" data-reveal style={`--d:${i}`}>
+        <span class="mark" aria-hidden="true">{c.mark}</span>
+        <h3><a class="cover" href={href(c.key, lang, c.hash)}>{c.title}</a></h3>
+        <p>{c.text}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<section class="section container" aria-labelledby="proj-title">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">{es ? 'Proyectos destacados' : 'Featured projects'}</p>
+      <h2 id="proj-title">{es ? 'Construido de punta a punta' : 'Built end to end'}</h2>
+    </div>
+    <a class="link-arrow" href={href('projects', lang)}>{u('projects', lang)} <Icon name="arrow" /></a>
+  </div>
+  <div class="grid grid--2">
+    {projects.map((p, i) => <ProjectCard project={p} lang={lang} delay={i} />)}
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="path-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">{es ? 'Trayectoria' : 'Background'}</p>
+        <h2 id="path-title">{es ? 'Formación y experiencia' : 'Education and experience'}</h2>
+      </div>
+    </div>
+    <div class="grid grid--3 path">
+      <article class="card card--link" data-reveal>
+        <p class="mono muted">{degree.period}</p>
+        <h3><a class="cover" href={href('education', lang)}>{degree.short[lang]}</a></h3>
+        <p class="muted">{degree.institution} · {es ? '3 proyectos con código en GitHub' : '3 projects with code on GitHub'}</p>
+        <ol class="years" aria-label={es ? 'Avance de la carrera' : 'Degree progress'}>
+          {degree.years.map((y) => <li class={y.status}><span>{y.label[lang]}</span><StatusBadge status={y.status} lang={lang} label={y.status === 'completed' ? (es ? 'Aprobado' : 'Passed') : y.note?.[lang]} /></li>)}
+        </ol>
+      </article>
+      <article class="card card--link" data-reveal style="--d:1">
+        <p class="mono muted">{helpDesk.date}</p>
+        <h3><a class="cover" href={href('education', lang, 'courses')}>{helpDesk.name[lang]}</a></h3>
+        <p class="muted">{helpDesk.institution}</p>
+        <p class="small">{es ? 'Además: ruta de Desarrollo Web de Platzi (7 cursos) y curso de WordPress.' : 'Plus: Platzi Web Development path (7 courses) and a WordPress course.'}</p>
+        <span class="link-arrow">{es ? 'Cursos y certificaciones' : 'Courses & certifications'} <Icon name="arrow" /></span>
+      </article>
+      <article class="card card--link" data-reveal style="--d:2">
+        <p class="mono muted">{job.start} — {job.end ?? u('present', lang)}</p>
+        <h3><a class="cover" href={href('experience', lang)}>{job.role[lang]}</a></h3>
+        <p class="muted">{job.company}</p>
+        <p class="small">{job.summary[lang]}</p>
+        <span class="link-arrow">{u('experience', lang)} <Icon name="arrow" /></span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<ContactBand lang={lang} />
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+    padding-block: clamp(3rem, 9vw, 6.5rem) clamp(3rem, 7vw, 5rem);
+  }
+  .intro :global(.hero-mark) { margin-bottom: 1.75rem; }
+  h1 { font-size: clamp(3rem, 8.5vw, 6rem); font-weight: 400; letter-spacing: -0.035em; line-height: 0.98; margin-top: 1rem; font-variation-settings: 'SOFT' 50, 'opsz' 144; }
+  .focus { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.35rem 0.7rem; font-size: clamp(1rem, 1.5vw, 1.12rem); font-weight: 500; color: var(--ink); }
+  .sep { color: var(--accent); }
+  .lead { margin-top: 1.25rem; }
+  .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .links { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin-top: 1.5rem; font-size: 0.93rem; }
+  .links a { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--ink-2); text-decoration: none; }
+  .links a:hover { color: var(--accent); }
+  .links :global(svg) { width: 18px; height: 18px; }
+
+  .quick { padding: clamp(1.4rem, 3vw, 2rem); box-shadow: var(--shadow); }
+  .quick-title { color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; margin-bottom: 1.1rem; }
+  .quick dd :global(.badge) { margin-left: 0.35rem; vertical-align: 0.1em; }
+
+  .comp { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  .comp-card { display: grid; gap: 0.75rem; align-content: start; }
+  .comp-card h3 { font-size: 1.3rem; }
+  .comp-card h3 a { text-decoration: none; }
+  .comp-card p { color: var(--ink-2); font-size: 0.97rem; }
+  .mark {
+    display: grid; place-items: center;
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    font-family: var(--font-mono); font-weight: 600; font-size: 0.95rem;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+    transition: background 0.35s, color 0.35s, transform 0.5s var(--ease-out), border-color 0.35s;
+  }
+  .comp-card:hover .mark { background: var(--accent); color: var(--bg); border-color: var(--accent); transform: rotate(-4deg); }
+
+  .path .card { display: grid; gap: 0.5rem; align-content: start; }
+  .path h3 { font-size: 1.35rem; }
+  .path h3 a { text-decoration: none; }
+  .small { font-size: 0.95rem; color: var(--ink-2); }
+  .path .link-arrow { margin-top: 0.5rem; }
+  .years { list-style: none; display: grid; gap: 0.5rem; margin-top: 0.75rem; }
+  .years li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 0.5rem; border-top: 1px solid var(--line); font-size: 0.93rem; }
+
+  @media (max-width: 880px) {
+    .hero { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .focus { flex-direction: column; gap: 0.15rem; }
+    .sep { display: none; }
+  }
+</style>

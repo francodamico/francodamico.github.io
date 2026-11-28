@@ -1,0 +1,196 @@
+---
+import Monogram from './Monogram.astro';
+import Icon from './Icon.astro';
+import { href, otherLang, type Lang, type RouteKey } from '../i18n';
+import { u } from '../i18n/ui';
+import { site } from '../data/site';
+
+interface Props { lang: Lang; routeKey: RouteKey }
+const { lang, routeKey } = Astro.props;
+
+const items = [
+  { key: 'about', label: u('about', lang) },
+  { key: 'education', label: u('education', lang) },
+  { key: 'experience', label: u('experience', lang) },
+  { key: 'skills', label: u('skills', lang) },
+  { key: 'projects', label: u('projects', lang) },
+  { key: 'contact', label: u('contact', lang) },
+] as const;
+
+const section = routeKey.startsWith('project:') ? 'projects'
+  : routeKey.startsWith('work:') ? 'education'
+  : routeKey === 'ai' ? 'skills'
+  : routeKey;
+
+const alt = otherLang(lang);
+---
+<header class="site-header" transition:name="site-header">
+  <div class="container bar">
+    <a class="brand" href={href('home', lang)} aria-label={`${site.name} — ${u('home', lang)}`}>
+      <Monogram size={34} />
+      <span class="brand-name">{site.name}</span>
+    </a>
+
+    <nav class="nav" id="site-nav" aria-label={u('mainNav', lang)} data-open="false">
+      <ul class="nav-list">
+        {items.map((item, i) => (
+          <li style={`--i:${i}`}>
+            <a href={href(item.key, lang)} aria-current={section === item.key ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+      <div class="nav-extra">
+        <a class="btn btn--small" href={href('cv', lang)}>
+          <Icon name="download" />
+          {u('cv', lang)}
+        </a>
+      </div>
+    </nav>
+
+    <div class="tools">
+      <a class="tool lang" href={href(routeKey, alt)} hreflang={alt} lang={alt} data-lang-switch={alt}>
+        <span aria-hidden="true">{u('langShort', lang)}</span>
+        <span class="visually-hidden">{u('langLabel', lang)}</span>
+      </a>
+      <button class="tool theme-toggle" type="button" data-theme-toggle
+        data-label-dark={u('themeToDark', lang)} data-label-light={u('themeToLight', lang)}
+        aria-label={u('themeToDark', lang)}>
+        <Icon name="moon" class="i-moon" />
+        <Icon name="sun" class="i-sun" />
+      </button>
+      <a class="btn btn--small cv-desktop" href={href('cv', lang)}>
+        <Icon name="download" />
+        {u('cv', lang)}
+      </a>
+      <button class="tool menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+        <span class="burger" aria-hidden="true"><span></span><span></span></span>
+        <span class="visually-hidden">{u('menu', lang)}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+  /* El desenfoque va en un pseudo-elemento: si estuviera en el header,
+     el menú móvil (position: fixed) quedaría atrapado dentro de él. */
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: saturate(1.4) blur(14px);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  }
+  :global(html.menu-open) .site-header::before { background: var(--bg); }
+  :global(html.scrolled) .site-header { border-bottom-color: var(--line); }
+
+  .bar { height: var(--header-h); display: flex; align-items: center; gap: 1.5rem; }
+
+  .brand { display: inline-flex; align-items: center; gap: 0.7rem; text-decoration: none; margin-right: auto; }
+  .brand-name { font-family: var(--font-display); font-size: 1.15rem; font-weight: 500; letter-spacing: -0.01em; }
+  .brand :global(.monogram) { transition: transform 0.5s var(--ease-out); }
+  .brand:hover :global(.monogram) { transform: rotate(-6deg) scale(1.04); }
+
+  .nav-list { display: flex; gap: 0.25rem; list-style: none; }
+  .nav-list a {
+    position: relative;
+    display: block;
+    padding: 0.5rem 0.7rem;
+    font-size: 0.93rem;
+    font-weight: 500;
+    color: var(--ink-2);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: color 0.2s;
+  }
+  .nav-list a::after {
+    content: '';
+    position: absolute;
+    left: 0.7rem; right: 0.7rem; bottom: 0.25rem;
+    height: 1.5px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s var(--ease-out);
+  }
+  .nav-list a:hover { color: var(--ink); }
+  .nav-list a:hover::after { transform: scaleX(1); transform-origin: left; }
+  .nav-list a[aria-current='page'] { color: var(--ink); }
+  .nav-list a[aria-current='page']::after { transform: scaleX(1); }
+
+  .nav-extra { display: none; }
+
+  .tools { display: flex; align-items: center; gap: 0.4rem; }
+  .tool {
+    display: inline-grid;
+    place-items: center;
+    min-width: 40px; height: 40px;
+    padding: 0 0.5rem;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ink-2);
+    font: 600 0.8rem/1 var(--font-mono);
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+  }
+  .tool:hover { color: var(--ink); border-color: var(--line); background: var(--surface); }
+  .tool :global(svg) { width: 19px; height: 19px; }
+
+  .theme-toggle { position: relative; }
+  .theme-toggle :global(svg) { grid-area: 1 / 1; transition: transform 0.5s var(--ease-out), opacity 0.3s; }
+  .theme-toggle :global(.i-sun) { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+  :global(:root[data-theme='dark']) .theme-toggle :global(.i-moon) { opacity: 0; transform: rotate(90deg) scale(0.6); }
+  :global(:root[data-theme='dark']) .theme-toggle :global(.i-sun) { opacity: 1; transform: none; }
+
+  .cv-desktop { margin-left: 0.35rem; }
+
+  .menu-toggle { display: none; }
+  .burger { display: grid; gap: 6px; width: 18px; }
+  .burger span { display: block; height: 1.6px; background: currentColor; border-radius: 2px; transition: transform 0.35s var(--ease-out); }
+  .menu-toggle[aria-expanded='true'] .burger span:first-child { transform: translateY(3.8px) rotate(45deg); }
+  .menu-toggle[aria-expanded='true'] .burger span:last-child { transform: translateY(-3.8px) rotate(-45deg); }
+
+  @media (max-width: 1040px) {
+    .menu-toggle { display: inline-grid; }
+    .cv-desktop { display: none; }
+    .nav {
+      position: fixed;
+      inset: var(--header-h) 0 0 0;
+      z-index: 49;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: 1.5rem var(--gutter) calc(2rem + env(safe-area-inset-bottom));
+      background: var(--bg);
+      overflow-y: auto;
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 0.3s var(--ease-out), transform 0.4s var(--ease-out), visibility 0s 0.4s;
+    }
+    .nav[data-open='true'] { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+    .nav-list { flex-direction: column; gap: 0; }
+    .nav-list li { border-bottom: 1px solid var(--line); }
+    .nav-list a { padding: 1rem 0; font-family: var(--font-display); font-size: 1.6rem; font-weight: 400; color: var(--ink); border-radius: 0; }
+    .nav-list a::after { display: none; }
+    .nav-list a[aria-current='page'] { color: var(--accent); }
+    .nav[data-open='true'] .nav-list li { animation: nav-in 0.5s var(--ease-out) both; animation-delay: calc(var(--i) * 40ms + 60ms); }
+    .nav-extra { display: block; }
+    .nav-extra .btn { width: 100%; justify-content: center; min-height: 52px; font-size: 1rem; }
+  }
+  @media (max-width: 420px) { .brand-name { display: none; } }
+
+  @keyframes nav-in { from { opacity: 0; transform: translateY(10px); } }
+</style>

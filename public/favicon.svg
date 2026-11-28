@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <style>
+    .bg{fill:#0e1820}.s{stroke:#f7f4ec}.d{fill:#6cc9bc}
+    @media (prefers-color-scheme: light){.bg{fill:#0f5a66}.s{stroke:#f7f4ec}.d{fill:#f7f4ec}}
+  </style>
+  <rect class="bg" x="0" y="0" width="48" height="48" rx="12"/>
+  <path class="s" d="M13 35V13h13c6.6 0 10.5 4.5 10.5 11S32.6 35 26 35h-3.5V13" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="s" d="M13 23.6h5.6" stroke-width="3.4" stroke-linecap="round"/>
+  <circle class="d" cx="17.6" cy="35" r="2.1"/>
+</svg>

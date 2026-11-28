@@ -1,0 +1,89 @@
+---
+import PageHead from '../components/PageHead.astro';
+import ContactBand from '../components/ContactBand.astro';
+import Icon from '../components/Icon.astro';
+import { href, type Lang } from '../i18n';
+import { site } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === 'es';
+
+// PENDIENTE: revisar que el texto de "Sobre mí" te represente con tus palabras
+const paragraphs = es ? [
+  'Me crié prácticamente dentro de un negocio familiar, y desde 2016 trabajo como encargado de un autoservicio. Ahí aprendí a organizar un equipo, atender a las personas con paciencia y resolver problemas en el momento, que muchas veces no esperan.',
+  'La tecnología siempre me interesó. Hoy estudio Analista de Sistemas en el ISIV y me estoy formando en soporte informático en la UTN. Me gusta entender cómo funcionan las cosas por dentro, encontrar el error y dejarlo bien resuelto.',
+  'En paralelo desarrollo proyectos propios: un videojuego para Android y una aplicación web de herramientas para documentos. Trabajo con inteligencia artificial como apoyo, pero las decisiones, las pruebas y la revisión final son mías.',
+  'Busco mi primera experiencia formal en tecnología, empezando por soporte IT, para crecer de a poco mientras termino la carrera.',
+] : [
+  'I practically grew up inside a family business, and since 2016 I have worked as a supervisor at a supermarket. There I learned to organize a team, deal with people patiently and solve problems on the spot, since they often can’t wait.',
+  'Technology has always interested me. I am currently studying to become a Systems Analyst at ISIV and training in IT support at UTN. I like understanding how things work inside, finding the bug and fixing it properly.',
+  'Alongside that, I build my own projects: an Android game and a web app with document tools. I use artificial intelligence as support, but the decisions, the testing and the final review are mine.',
+  'I am looking for my first formal role in technology, starting in IT support, to grow step by step while I finish my degree.',
+];
+
+const values = es ? [
+  { t: 'Aprender por cuenta propia', d: 'Cursos, carrera y proyectos al mismo tiempo que trabajo.' },
+  { t: 'Resolver problemas', d: 'Diagnosticar, probar y verificar antes de dar algo por cerrado.' },
+  { t: 'Atención al detalle', d: 'Prolijidad en lo que se ve y en lo que no se ve.' },
+  { t: 'Transparencia', d: 'Muestro lo que sé hacer hoy, sin exagerar.' },
+] : [
+  { t: 'Self-directed learning', d: 'Courses, a degree and personal projects while working full time.' },
+  { t: 'Problem solving', d: 'Diagnose, test and verify before calling something done.' },
+  { t: 'Attention to detail', d: 'Care for what is visible and for what isn’t.' },
+  { t: 'Transparency', d: 'I show what I can do today, without overstating it.' },
+];
+---
+<PageHead
+  eyebrow={es ? 'Sobre mí' : 'About me'}
+  title={es ? 'Aprender, construir y dejar las cosas bien hechas.' : 'Learning, building and getting things right.'}
+/>
+
+<section class="container about">
+  <div class="text stack" style="--stack:1.25rem">
+    {paragraphs.map((p, i) => <p data-reveal style={`--d:${i}`}>{p}</p>)}
+    <div class="more" data-reveal>
+      <a class="link-arrow" href={href('projects', lang)}>{es ? 'Ver mis proyectos' : 'See my projects'} <Icon name="arrow" /></a>
+      <a class="link-arrow" href={href('education', lang)}>{es ? 'Ver mi formación' : 'See my education'} <Icon name="arrow" /></a>
+    </div>
+  </div>
+  <aside class="side">
+    <dl class="facts card" data-reveal>
+      <div><dt>{es ? 'Ubicación' : 'Location'}</dt><dd>{site.location[lang]}</dd></div>
+      <div><dt>{es ? 'Modalidad' : 'Work mode'}</dt><dd>{site.availability[lang]}</dd></div>
+      <div><dt>{es ? 'Idiomas' : 'Languages'}</dt><dd>{site.languagesSpoken[lang].join(' · ')}</dd></div>
+    </dl>
+  </aside>
+</section>
+
+<section class="section container" aria-labelledby="values-title">
+  <div class="section-head"><div>
+    <p class="eyebrow">{es ? 'Cómo trabajo' : 'How I work'}</p>
+    <h2 id="values-title">{es ? 'Lo que me define' : 'What defines me'}</h2>
+  </div></div>
+  <ol class="grid values">
+    {values.map((v, i) => (
+      <li class="card" data-reveal style={`--d:${i}`}>
+        <span class="mono n">0{i + 1}</span>
+        <h3>{v.t}</h3>
+        <p>{v.d}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<ContactBand lang={lang} />
+
+<style>
+  .about { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  .text p { font-size: 1.12rem; color: var(--ink-2); max-width: 64ch; }
+  .text p:first-child { font-size: 1.28rem; color: var(--ink); font-family: var(--font-display); line-height: 1.5; }
+  .more { display: flex; flex-wrap: wrap; gap: 1.5rem; padding-top: 0.5rem; }
+  .side { position: sticky; top: calc(var(--header-h) + 1.5rem); }
+  .values { list-style: none; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  .values .card { display: grid; gap: 0.6rem; align-content: start; }
+  .values h3 { font-size: 1.25rem; }
+  .values p { color: var(--ink-2); font-size: 0.97rem; }
+  .n { color: var(--accent); }
+  @media (max-width: 860px) { .about { grid-template-columns: 1fr; } .side { position: static; } }
+</style>

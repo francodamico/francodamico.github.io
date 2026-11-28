@@ -1,0 +1,9 @@
+---
+import type { Status } from '../data/education';
+import type { Lang } from '../i18n';
+import { u } from '../i18n/ui';
+interface Props { status: Status; lang: Lang; label?: string }
+const { status, lang, label } = Astro.props;
+const text = label ?? (status === 'completed' ? u('completed', lang) : status === 'in-progress' ? u('inProgress', lang) : u('upcoming', lang));
+---
+<span class:list={['badge', { 'badge--progress': status === 'in-progress', 'badge--upcoming': status === 'upcoming' }]}>{text}</span>

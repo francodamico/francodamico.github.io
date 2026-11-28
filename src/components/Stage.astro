@@ -1,0 +1,31 @@
+---
+/** Indicador de etapa de un proyecto: idea → desarrollo → pruebas → publicación → publicado. */
+import type { Lang } from '../i18n';
+interface Props { stage: 0 | 1 | 2 | 3 | 4; lang: Lang }
+const { stage, lang } = Astro.props;
+const steps = lang === 'es'
+  ? ['Idea', 'Desarrollo', 'Pruebas', 'Publicación', 'Publicado']
+  : ['Idea', 'Development', 'Testing', 'Release', 'Live'];
+---
+<ol class="stage" aria-label={lang === 'es' ? 'Etapa del proyecto' : 'Project stage'}>
+  {steps.map((s, i) => (
+    <li class:list={{ done: i < stage, current: i === stage }} aria-current={i === stage ? 'step' : undefined}>
+      <span class="dot" aria-hidden="true"></span>
+      <span class="label">{s}</span>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .stage { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; counter-reset: s; }
+  li { position: relative; display: grid; justify-items: start; gap: 0.55rem; font-size: 0.78rem; color: var(--muted); }
+  li::before { content: ''; position: absolute; top: 5px; left: 12px; right: 0; height: 1px; background: var(--line-strong); }
+  li:last-child::before { display: none; }
+  li.done::before { background: var(--accent); }
+  .dot { position: relative; z-index: 1; width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--line-strong); background: var(--surface); }
+  li.done .dot { background: var(--accent); border-color: var(--accent); }
+  li.current .dot { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  li.current { color: var(--ink); font-weight: 600; }
+  .label { padding-right: 0.4rem; line-height: 1.25; }
+  @media (max-width: 480px) { .label { font-size: 0.68rem; } }
+</style>

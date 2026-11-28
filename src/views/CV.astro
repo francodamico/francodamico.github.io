@@ -1,0 +1,162 @@
+---
+/**
+ * Currículum en una sola columna, con texto real (compatible con sistemas ATS).
+ * El PDF descargable se genera a partir de esta misma página (npm run cv),
+ * así la web y el PDF nunca quedan desactualizados entre sí.
+ */
+import Icon from '../components/Icon.astro';
+import { asset, href, type Lang } from '../i18n';
+import { u } from '../i18n/ui';
+import { site } from '../data/site';
+import { degree, secondary, courses, coursework } from '../data/education';
+import { jobs } from '../data/experience';
+import { projects } from '../data/projects';
+import { skillGroups } from '../data/skills';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === 'es';
+const pdf = (l: Lang) => asset(`cv/Franco-Damico-CV-${l.toUpperCase()}.pdf`);
+const portfolio = new URL(href('home', lang), Astro.site);
+const showPortfolio = !['localhost', '127.0.0.1'].includes(portfolio.hostname);
+const current = degree.years.find((y) => y.status === 'in-progress');
+const statusText = (s: string) => s === 'completed' ? (es ? 'Completado' : 'Completed') : s === 'in-progress' ? (es ? 'En curso' : 'In progress') : (es ? 'Próximo' : 'Upcoming');
+---
+<section class="container cv-top no-print">
+  <p class="eyebrow">{u('cv', lang)}</p>
+  <h1>{es ? 'Currículum' : 'Résumé'}</h1>
+  <p class="lead">{es ? 'Versión en PDF lista para enviar, con texto seleccionable y estructura compatible con sistemas de selección (ATS).' : 'PDF version ready to send, with selectable text and an ATS-friendly structure.'}</p>
+  <div class="dl">
+    <a class="btn" href={pdf(lang)} download><Icon name="download" /> {u('downloadCvPdf', lang)}</a>
+    <a class="btn btn--ghost" href={pdf(es ? 'en' : 'es')} download hreflang={es ? 'en' : 'es'}><Icon name="download" /> {es ? 'English version (PDF)' : 'Versión en español (PDF)'}</a>
+  </div>
+</section>
+
+<article class="paper" aria-label={u('cv', lang)}>
+  <header class="cv-head">
+    <h1 class="cv-name">{site.name}</h1>
+    <p class="cv-role">{site.role[lang]} · {es ? 'Soporte técnico · Desarrollo de software' : 'IT support · Software development'}</p>
+    <p class="cv-contact">
+      <span>{site.location[lang]}</span>
+      {site.phone && <span>{site.phone}</span>}
+      <span><a href={`mailto:${site.email}`}>{site.email}</a></span>
+    </p>
+    <p class="cv-contact">
+      {showPortfolio && <span>{es ? 'Portafolio' : 'Portfolio'}: <a href={portfolio.href}>{portfolio.host}{portfolio.pathname.replace(/\/(es|en)\/$/, '').replace(/\/$/, '')}</a></span>}
+      {site.github && <span>GitHub: <a href={site.github}>{site.github.replace(/^https?:\/\//, '')}</a></span>}
+      {site.linkedin && <span>LinkedIn: <a href={site.linkedin}>{site.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a></span>}
+    </p>
+  </header>
+
+  <section>
+    <h2>{es ? 'Perfil profesional' : 'Professional profile'}</h2>
+    <p>{site.summary[lang]} {es ? `Busco mi primera oportunidad remota en ${site.lookingFor.es.join(', ').replace(/, ([^,]*)$/, ' o $1')}.` : `Looking for my first remote role in ${site.lookingFor.en.join(', ').replace(/, ([^,]*)$/, ' or $1')}.`}</p>
+  </section>
+
+  <section>
+    <h2>{es ? 'Proyectos' : 'Projects'}</h2>
+    {projects.map((p) => (
+      <div class="item">
+        <div class="row"><h3>{p.name} — {p.category[lang]}{p.studio && ` · ${p.studio}`}</h3><span class="date">{p.status[lang]}</span></div>
+        <p>{p.solution[lang]}</p>
+        <p class="tech">{es ? 'Tecnologías' : 'Technologies'}: {p.tech.join(', ')}.</p>
+      </div>
+    ))}
+    <div class="item">
+      <div class="row"><h3>{es ? 'Proyectos de la carrera' : 'Degree projects'} — {degree.short[lang]} ({degree.institution})</h3><span class="date">{es ? 'Código en GitHub' : 'Code on GitHub'}</span></div>
+      <ul class="bullets">
+        {coursework.map((w) => <li><strong>{w.product ?? w.name[lang]}</strong> ({w.kind[lang].split(' · ').pop()}): {w.summary[lang].split(/[.:]/)[0]}.</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>{es ? 'Habilidades técnicas' : 'Technical skills'}</h2>
+    <ul class="plain">
+      {skillGroups.map((g) => <li><strong>{g.name[lang]}{g.level === 'learning' && (es ? ' (en formación)' : ' (learning)')}:</strong> {g.items[lang].join(', ')}.</li>)}
+      <li><strong>{es ? 'Inteligencia artificial' : 'Artificial intelligence'}:</strong> {es ? 'desarrollo asistido, depuración de código y optimización de flujos de trabajo con Claude, ChatGPT y Gemini.' : 'AI-assisted development, debugging and workflow optimization with Claude, ChatGPT and Gemini.'}</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>{es ? 'Educación y cursos' : 'Education & courses'}</h2>
+    <div class="item">
+      <div class="row"><h3>{degree.title[lang]} — {degree.institution}</h3><span class="date">{degree.period}</span></div>
+      <p>{current ? (es ? `Cursando ${current.label.es.toLowerCase()}.` : `Currently in ${current.label.en.toLowerCase()}.`) : ''}{degree.average && (es ? ` Promedio: ${degree.average}.` : ` GPA: ${degree.average}.`)}</p>
+    </div>
+    {courses.map((c) => (
+      <div class="item">
+        <div class="row"><h3>{c.name[lang]} — {c.institution}</h3><span class="date">{c.date ? `${c.date} · ` : ''}{c.noCertificate ? u('noCertificate', lang) : statusText(c.status)}</span></div>
+        <p>{c.learned[lang].join(' · ')}.</p>
+      </div>
+    ))}
+    {secondary.map((s) => (
+      <div class="item">
+        <div class="row"><h3>{s.title[lang]} — {s.institution}</h3><span class="date">{s.period}</span></div>
+      </div>
+    ))}
+  </section>
+
+  <section>
+    <h2>{es ? 'Experiencia laboral' : 'Work experience'}</h2>
+    {jobs.map((j) => (
+      <div class="item">
+        <div class="row"><h3>{j.role[lang]} — {j.company}, {j.place}</h3><span class="date">{j.start} – {j.end ?? u('present', lang)}</span></div>
+        <p>{j.summary[lang]}</p>
+        <ul class="bullets">{j.responsibilities[lang].map((r) => <li>{r}</li>)}</ul>
+      </div>
+    ))}
+  </section>
+
+  <section>
+    <h2>{u('languages', lang)}</h2>
+    <p>{site.languagesSpoken[lang].join(' · ')}</p>
+  </section>
+</article>
+
+<style>
+  .cv-top { padding-top: clamp(3rem, 8vw, 5rem); padding-bottom: 2.5rem; }
+  .cv-top h1 { font-size: clamp(2.4rem, 6vw, 4rem); margin-top: 1rem; }
+  .cv-top .lead { margin-top: 1rem; }
+  .dl { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+
+  .paper {
+    width: min(100% - 2 * var(--gutter), 820px);
+    margin-inline: auto;
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    background: #fffefb;
+    color: #1a1f24;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    box-shadow: var(--shadow-lift);
+    font-family: var(--font-body);
+    font-size: 0.93rem;
+    line-height: 1.5;
+  }
+  .paper a { color: inherit; text-decoration: none; }
+  .cv-name { font-family: var(--font-display); font-size: 2.1rem; color: #0b2238; letter-spacing: -0.02em; font-weight: 450; }
+  .cv-role { margin-top: 0.3rem; color: #0f5a66; font-weight: 600; font-size: 0.95rem; }
+  .cv-contact { margin-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; color: #3f4a52; font-size: 0.85rem; }
+  .paper section { margin-top: 1.3rem; }
+  .paper h2 { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #0f5a66; padding-bottom: 0.3rem; border-bottom: 1px solid #d5dbe0; margin-bottom: 0.6rem; }
+  .paper h3 { font-family: var(--font-body); font-size: 0.93rem; font-weight: 650; color: #1a1f24; letter-spacing: 0; }
+  .item + .item { margin-top: 0.7rem; }
+  .row { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+  .date { flex: none; color: #59646c; font-size: 0.83rem; }
+  .item p { margin-top: 0.2rem; color: #2d353b; }
+  .plain { list-style: none; display: grid; gap: 0.3rem; color: #2d353b; }
+  .plain strong { color: #1a1f24; font-weight: 650; }
+  .bullets { padding-left: 1.1rem; margin-top: 0.3rem; color: #2d353b; }
+  .bullets strong { color: #1a1f24; font-weight: 650; }
+  .tech { color: #46525b !important; font-size: 0.95em; }
+  @media (max-width: 560px) { .row { flex-direction: column; gap: 0; } }
+
+  @media print {
+    @page { size: A4; margin: 14mm 15mm; }
+    .paper { width: auto; margin: 0; padding: 0; border: 0; box-shadow: none; font-size: 9.6pt; background: #fff; }
+    .cv-name { font-size: 20pt; }
+    .paper section { break-inside: auto; }
+    .item { break-inside: avoid; }
+    .paper h2 { break-after: avoid; }
+  }
+</style>

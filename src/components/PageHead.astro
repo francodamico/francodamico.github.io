@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  back?: { href: string; label: string };
+}
+const { eyebrow, title, lead, back } = Astro.props;
+---
+<header class="page-head container">
+  {back && (
+    <nav class="breadcrumb" aria-label="breadcrumb">
+      <a href={back.href}><Icon name="arrow" /> {back.label}</a>
+    </nav>
+  )}
+  <p class="eyebrow" data-reveal>{eyebrow}</p>
+  <h1 data-reveal style="--d:1">{title}</h1>
+  {lead && <p class="lead" data-reveal style="--d:2">{lead}</p>}
+  <slot />
+</header>

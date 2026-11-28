@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+import { href, type Lang } from '../i18n';
+import type { Coursework } from '../data/education';
+interface Props { work: Coursework; lang: Lang; delay?: number }
+const { work: w, lang, delay = 0 } = Astro.props;
+const es = lang === 'es';
+---
+<article class="card card--link work" data-reveal style={`--d:${delay}`}>
+  <div class="top">
+    <p class="mono kind">{w.kind[lang]}</p>
+    {w.demo && <span class="badge">{es ? 'Se puede probar' : 'Try it live'}</span>}
+  </div>
+  <h3><a class="cover" href={href(`work:${w.slug}`, lang)}>{w.name[lang]}</a></h3>
+  {w.product && <p class="product mono">{w.product}</p>}
+  <p class="sum">{w.summary[lang]}</p>
+  <ul class="tags">{w.tech.slice(0, 4).map((t) => <li class="tag">{t}</li>)}</ul>
+  <span class="link-arrow">{es ? 'Ver proyecto' : 'View project'} <Icon name="arrow" /></span>
+</article>
+
+<style>
+  .work { display: grid; gap: 0.75rem; align-content: start; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+  .kind { color: var(--accent); font-size: 0.76rem; letter-spacing: 0.04em; }
+  h3 { font-size: 1.3rem; }
+  h3 a { text-decoration: none; }
+  .product { color: var(--muted); font-size: 0.8rem; margin-top: -0.4rem; }
+  .sum { color: var(--ink-2); font-size: 0.97rem; }
+  .link-arrow { margin-top: 0.25rem; }
+</style>

@@ -1,0 +1,46 @@
+---
+import PageHead from '../components/PageHead.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ContactBand from '../components/ContactBand.astro';
+import Icon from '../components/Icon.astro';
+import CourseworkCard from '../components/CourseworkCard.astro';
+import { href, type Lang } from '../i18n';
+import { projects } from '../data/projects';
+import { coursework, degree } from '../data/education';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === 'es';
+---
+<PageHead
+  eyebrow={es ? 'Proyectos y desarrollos propios' : 'Personal projects'}
+  title={es ? 'Pocos proyectos, bien demostrados' : 'Few projects, properly shown'}
+  lead={es ? 'Cada proyecto tiene su estudio de caso: qué lo originó, qué se construyó, cómo funciona, con qué tecnologías y en qué estado está hoy.' : 'Each project has its own case study: what started it, what was built, how it works, which technologies it uses and where it stands today.'}
+/>
+
+<section class="container">
+  <div class="grid grid--2">
+    {projects.map((p, i) => <ProjectCard project={p} lang={lang} delay={i} />)}
+  </div>
+</section>
+
+{coursework.length > 0 && (
+  <section class="section container" aria-labelledby="academic-title">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">{degree.short[lang]} · {degree.institution}</p>
+        <h2 id="academic-title">{es ? 'Proyectos de la carrera' : 'Degree projects'}</h2>
+        <p>{es ? 'Trabajos finales y prácticos con el código publicado en GitHub. El gestor de tareas se puede probar en vivo.' : 'Final projects and coursework with the code published on GitHub. The task manager can be tried live.'}</p>
+      </div>
+      <a class="link-arrow" href={href('education', lang, 'proyectos-carrera')}>{es ? 'Ver en Formación' : 'See in Education'} <Icon name="arrow" /></a>
+    </div>
+    <div class="grid grid--3">
+      {coursework.map((w, i) => <CourseworkCard work={w} lang={lang} delay={i} />)}
+    </div>
+  </section>
+)}
+
+<ContactBand lang={lang} />
+
+<style>
+</style>

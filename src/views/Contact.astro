@@ -1,0 +1,62 @@
+---
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { href, type Lang } from '../i18n';
+import { u } from '../i18n/ui';
+import { site } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === 'es';
+---
+<PageHead
+  eyebrow={es ? 'Contacto' : 'Contact'}
+  title={es ? 'Hablemos' : 'Let’s talk'}
+  lead={es ? 'La forma más rápida de contactarme es por correo. Respondo a la brevedad.' : 'Email is the fastest way to reach me. I reply promptly.'}
+/>
+
+<section class="container contact">
+  <div class="primary card" data-reveal>
+    <p class="mono label">{u('email', lang)}</p>
+    <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
+    <div class="actions">
+      <a class="btn" href={`mailto:${site.email}`}><Icon name="mail" /> {u('writeMe', lang)}</a>
+      <button class="btn btn--ghost copy" type="button" data-copy={site.email} data-copied-label={u('copied', lang)}>
+        <Icon name="copy" class="i-copy" /><Icon name="check" class="i-check" />
+        <span data-copy-label>{u('copy', lang)}</span>
+      </button>
+    </div>
+    <ul class="profiles">
+      {site.linkedin && <li><a href={site.linkedin} target="_blank" rel="me noopener"><Icon name="linkedin" /> LinkedIn <Icon name="external" class="ext" /></a></li>}
+      {site.github && <li><a href={site.github} target="_blank" rel="me noopener"><Icon name="github" /> GitHub <Icon name="external" class="ext" /></a></li>}
+      <li><a href={href('cv', lang)}><Icon name="download" /> {u('cv', lang)}</a></li>
+    </ul>
+  </div>
+
+  <dl class="card facts side" data-reveal style="--d:1">
+    <div><dt>{u('location', lang)}</dt><dd>{site.location[lang]}</dd></div>
+    <div><dt>{u('availability', lang)}</dt><dd>{site.availability[lang]}</dd></div>
+    <div><dt>{u('lookingFor', lang)}</dt><dd><ul class="looking">{site.lookingFor[lang].map((l) => <li>{l}</li>)}</ul></dd></div>
+    <div><dt>{u('languages', lang)}</dt><dd>{site.languagesSpoken[lang].join(' · ')}</dd></div>
+  </dl>
+</section>
+
+<style>
+  .contact { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(1.25rem, 3vw, 2rem); align-items: start; }
+  .primary { padding: clamp(1.75rem, 4vw, 3rem); display: grid; gap: 1.25rem; background: radial-gradient(90% 120% at 100% 0%, var(--accent-soft), transparent 60%), var(--surface); }
+  .label { color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.74rem; }
+  .email { font-family: var(--font-display); font-size: clamp(1.35rem, 3.6vw, 2.4rem); letter-spacing: -0.02em; text-decoration: none; overflow-wrap: anywhere; line-height: 1.15; }
+  .email:hover { color: var(--accent); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .copy :global(.i-check) { display: none; }
+  .copy:global(.is-copied) :global(.i-copy) { display: none; }
+  .copy:global(.is-copied) :global(.i-check) { display: block; }
+  .profiles { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+  .profiles a { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--ink-2); text-decoration: none; font-weight: 500; }
+  .profiles a:hover { color: var(--accent); }
+  .profiles :global(svg) { width: 18px; height: 18px; }
+  .profiles :global(.ext) { width: 14px; height: 14px; opacity: 0.6; }
+  .side { padding: clamp(1.4rem, 3vw, 2rem); }
+  .looking { list-style: none; display: grid; gap: 0.3rem; }
+  @media (max-width: 860px) { .contact { grid-template-columns: 1fr; } }
+</style>

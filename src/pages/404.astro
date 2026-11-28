@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { href } from '../i18n';
+import { u } from '../i18n/ui';
+---
+<Base lang="es" routeKey="home" title={u('notFoundTitle', 'es')} description={u('notFoundText', 'es')}>
+  <section class="container nf">
+    <p class="code mono">404</p>
+    <div class="cols">
+      <div lang="es">
+        <h1>{u('notFoundTitle', 'es')}</h1>
+        <p>{u('notFoundText', 'es')}</p>
+        <a class="btn" href={href('home', 'es')}>{u('home', 'es')} <Icon name="arrow" /></a>
+      </div>
+      <div lang="en">
+        <h2>{u('notFoundTitle', 'en')}</h2>
+        <p>{u('notFoundText', 'en')}</p>
+        <a class="btn btn--ghost" href={href('home', 'en')}>{u('home', 'en')} <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { padding-block: clamp(4rem, 12vw, 8rem); }
+  .code { color: var(--accent); font-size: 1rem; letter-spacing: 0.2em; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 3rem; margin-top: 1.5rem; }
+  h1, h2 { font-size: clamp(2rem, 5vw, 3rem); }
+  p:not(.code) { margin-block: 1rem 1.75rem; color: var(--ink-2); }
+</style>

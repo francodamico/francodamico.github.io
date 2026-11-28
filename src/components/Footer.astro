@@ -1,0 +1,63 @@
+---
+import Monogram from './Monogram.astro';
+import Icon from './Icon.astro';
+import { href, type Lang } from '../i18n';
+import { u } from '../i18n/ui';
+import { site } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const year = new Date().getFullYear();
+const links = [
+  { key: 'about', label: u('about', lang) },
+  { key: 'education', label: u('education', lang) },
+  { key: 'experience', label: u('experience', lang) },
+  { key: 'skills', label: u('skills', lang) },
+  { key: 'ai', label: u('ai', lang) },
+  { key: 'projects', label: u('projects', lang) },
+  { key: 'contact', label: u('contact', lang) },
+  { key: 'cv', label: u('cv', lang) },
+] as const;
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="top">
+      <div class="id">
+        <Monogram size={44} />
+        <div>
+          <p class="name">{site.name}</p>
+          <p class="role">{site.role[lang]}</p>
+        </div>
+      </div>
+      <ul class="social">
+        <li><a href={`mailto:${site.email}`}><Icon name="mail" /> {site.email}</a></li>
+        {site.linkedin && <li><a href={site.linkedin} rel="me noopener" target="_blank"><Icon name="linkedin" /> LinkedIn</a></li>}
+        {site.github && <li><a href={site.github} rel="me noopener" target="_blank"><Icon name="github" /> GitHub</a></li>}
+      </ul>
+    </div>
+    <nav class="links" aria-label={u('mainNav', lang)}>
+      <ul>{links.map((l) => <li><a href={href(l.key, lang)}>{l.label}</a></li>)}</ul>
+    </nav>
+    <div class="bottom">
+      <p>© {year} {site.name}</p>
+      <p>{u('footerNote', lang)}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { margin-top: clamp(4rem, 10vw, 7rem); border-top: 1px solid var(--line); background: var(--bg-tint); padding-block: 3rem 2rem; font-size: 0.92rem; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
+  .id { display: flex; align-items: center; gap: 1rem; }
+  .name { font-family: var(--font-display); font-size: 1.3rem; }
+  .role { color: var(--muted); font-size: 0.9rem; }
+  .social { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+  .social a { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--ink-2); text-decoration: none; }
+  .social a:hover { color: var(--accent); }
+  .social :global(svg) { width: 18px; height: 18px; }
+  .links { margin-top: 2.25rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .links ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; }
+  .links a { color: var(--ink-2); text-decoration: none; }
+  .links a:hover { color: var(--accent); text-decoration: underline; }
+  .bottom { margin-top: 2rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 2rem; color: var(--muted); font-size: 0.85rem; }
+</style>

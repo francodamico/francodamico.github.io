@@ -1,0 +1,58 @@
+/** Textos de la interfaz (menús, botones, títulos de sección). */
+import type { L } from './index';
+
+const ui = {
+  skip: { es: 'Saltar al contenido', en: 'Skip to content' },
+  menu: { es: 'Menú', en: 'Menu' },
+  close: { es: 'Cerrar', en: 'Close' },
+  mainNav: { es: 'Navegación principal', en: 'Main navigation' },
+  langLabel: { es: 'Read in English', en: 'Leer en español' },
+  langShort: { es: 'EN', en: 'ES' },
+  themeToDark: { es: 'Activar modo oscuro', en: 'Switch to dark mode' },
+  themeToLight: { es: 'Activar modo claro', en: 'Switch to light mode' },
+  home: { es: 'Inicio', en: 'Home' },
+  about: { es: 'Sobre mí', en: 'About' },
+  education: { es: 'Formación', en: 'Education' },
+  experience: { es: 'Experiencia', en: 'Experience' },
+  skills: { es: 'Conocimientos', en: 'Skills' },
+  ai: { es: 'IA aplicada', en: 'Applied AI' },
+  projects: { es: 'Proyectos', en: 'Projects' },
+  contact: { es: 'Contacto', en: 'Contact' },
+  cv: { es: 'Currículum', en: 'Résumé' },
+  downloadCv: { es: 'Descargar CV', en: 'Download résumé' },
+  downloadCvPdf: { es: 'Descargar CV en PDF', en: 'Download résumé (PDF)' },
+  seeProjects: { es: 'Ver proyectos', en: 'View projects' },
+  writeMe: { es: 'Escribime', en: 'Get in touch' },
+  seeMore: { es: 'Ver más', en: 'Learn more' },
+  seeCase: { es: 'Ver estudio de caso', en: 'View case study' },
+  backTo: { es: 'Volver a', en: 'Back to' },
+  present: { es: 'Actualidad', en: 'Present' },
+  status: { es: 'Estado', en: 'Status' },
+  completed: { es: 'Completado', en: 'Completed' },
+  inProgress: { es: 'En curso', en: 'In progress' },
+  upcoming: { es: 'Próximo', en: 'Upcoming' },
+  noCertificate: { es: 'Aprobado · sin certificado', en: 'Passed · no certificate issued' },
+  certificate: { es: 'Ver certificado', en: 'View certificate' },
+  email: { es: 'Correo electrónico', en: 'Email' },
+  location: { es: 'Ubicación', en: 'Location' },
+  availability: { es: 'Disponibilidad', en: 'Availability' },
+  lookingFor: { es: 'Busco oportunidades en', en: 'Looking for roles in' },
+  languages: { es: 'Idiomas', en: 'Languages' },
+  copy: { es: 'Copiar', en: 'Copy' },
+  copied: { es: 'Copiado', en: 'Copied' },
+  footerNote: {
+    es: 'Diseñado y publicado con atención al detalle.',
+    en: 'Designed and published with attention to detail.',
+  },
+  notFoundTitle: { es: 'Página no encontrada', en: 'Page not found' },
+  notFoundText: {
+    es: 'La dirección no existe o cambió. Podés volver al inicio y seguir desde ahí.',
+    en: 'This address doesn’t exist or has changed. You can go back home and continue from there.',
+  },
+  quickProfile: { es: 'Perfil en 30 segundos', en: 'Profile in 30 seconds' },
+  openImage: { es: 'Ampliar imagen', en: 'Enlarge image' },
+  gallery: { es: 'Galería', en: 'Gallery' },
+} satisfies Record<string, L>;
+
+export type UIKey = keyof typeof ui;
+export const u = (key: UIKey, lang: 'es' | 'en') => ui[key][lang];

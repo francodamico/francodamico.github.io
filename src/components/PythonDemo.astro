@@ -1,0 +1,217 @@
+---
+/**
+ * Ejecuta un programa de consola de Python directamente en el navegador (Pyodide).
+ * El archivo original no se modifica: al cargarlo, cada input() se adapta
+ * automáticamente para leer desde la terminal de esta página.
+ */
+import Icon from './Icon.astro';
+import { asset, type Lang } from '../i18n';
+interface Props { file: string; files?: Record<string, string>; lang: Lang }
+const { file, files = {}, lang } = Astro.props;
+const es = lang === 'es';
+const t = es
+  ? { run: 'Ejecutar programa', restart: 'Reiniciar', loading: 'Preparando Python en tu navegador… (la primera vez tarda unos segundos)', placeholder: 'Escribí y presioná Enter', send: 'Enviar', ended: '— Programa finalizado. Podés reiniciarlo cuando quieras. —', error: 'No se pudo cargar Python en este navegador. Probá con otro navegador o revisá tu conexión.', hint: 'Corre 100 % en tu navegador: no se instala nada y los datos no salen de tu computadora.', label: 'Terminal del programa' }
+  : { run: 'Run program', restart: 'Restart', loading: 'Loading Python in your browser… (takes a few seconds the first time)', placeholder: 'Type and press Enter', send: 'Send', ended: '— Program finished. You can restart it anytime. —', error: 'Python could not be loaded in this browser. Try another browser or check your connection.', hint: 'Runs 100% in your browser: nothing to install and your data never leaves your computer.', label: 'Program terminal' };
+---
+<div class="pydemo" data-pydemo data-src={asset(file)} data-files={JSON.stringify(files)} data-i18n={JSON.stringify(t)}>
+  <div class="bar">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="mono title">python3 {file.split('/').pop()}</span>
+    <button type="button" class="btn btn--small run" data-run><Icon name="play" /> <span data-run-label>{t.run}</span></button>
+  </div>
+  <pre class="out" data-out role="log" aria-live="polite" aria-label={t.label} tabindex="0"></pre>
+  <form class="in" data-form hidden>
+    <span class="prompt mono" aria-hidden="true">›</span>
+    <input type="text" data-input autocomplete="off" spellcheck="false" aria-label={t.placeholder} placeholder={t.placeholder} />
+    <button type="submit" class="send">{t.send}</button>
+  </form>
+  <p class="hint">{t.hint}</p>
+</div>
+
+<script>
+  const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
+
+  // Convierte input() en una espera asíncrona: las funciones que (directa o
+  // indirectamente) piden datos pasan a ser async y sus llamadas usan await.
+  const TRANSFORM = `
+import ast
+
+def _hacer_async(codigo):
+    arbol = ast.parse(codigo)
+    funciones = {n.name: n for n in ast.walk(arbol) if isinstance(n, ast.FunctionDef)}
+
+    def llama(nodo, nombres):
+        return any(isinstance(c, ast.Call) and isinstance(c.func, ast.Name) and c.func.id in nombres for c in ast.walk(nodo))
+
+    asinc = {'input'}
+    cambio = True
+    while cambio:
+        cambio = False
+        for nombre, f in funciones.items():
+            if nombre not in asinc and llama(f, asinc):
+                asinc.add(nombre)
+                cambio = True
+
+    class Await(ast.NodeTransformer):
+        def visit_Call(self, nodo):
+            self.generic_visit(nodo)
+            if isinstance(nodo.func, ast.Name) and nodo.func.id in asinc:
+                if nodo.func.id == 'input':
+                    nodo.func = ast.Name(id='__entrada_web__', ctx=ast.Load())
+                return ast.Await(value=nodo)
+            return nodo
+
+    arbol = Await().visit(arbol)
+    nuevo = []
+    for n in arbol.body:
+        if isinstance(n, ast.FunctionDef) and n.name in asinc:
+            n = ast.AsyncFunctionDef(name=n.name, args=n.args, body=n.body, decorator_list=n.decorator_list, returns=n.returns, type_comment=None, type_params=[])
+        nuevo.append(n)
+    arbol.body = nuevo
+    ast.fix_missing_locations(arbol)
+    return ast.unparse(arbol)
+`;
+
+  type Pyodide = {
+    runPythonAsync: (code: string, opts?: { globals?: unknown }) => Promise<unknown>;
+    runPython: (code: string, opts?: { globals?: unknown }) => unknown;
+    setStdout: (o: { batched: (s: string) => void }) => void;
+    setStderr: (o: { batched: (s: string) => void }) => void;
+    globals: { set: (k: string, v: unknown) => void; get: (k: string) => unknown };
+    toPy: (v: unknown) => unknown;
+    FS: { writeFile: (p: string, d: string) => void; mkdirTree: (p: string) => void; chdir: (p: string) => void };
+  };
+
+  let pyodidePromise: Promise<Pyodide> | null = null;
+  function loadPyodideOnce(): Promise<Pyodide> {
+    if (!pyodidePromise) {
+      pyodidePromise = new Promise<Pyodide>((resolve, reject) => {
+        const w = window as unknown as { loadPyodide?: (o: { indexURL: string }) => Promise<Pyodide> };
+        const start = () => w.loadPyodide!({ indexURL: PYODIDE }).then(resolve, reject);
+        if (w.loadPyodide) { start(); return; }
+        const s = document.createElement('script');
+        s.src = PYODIDE + 'pyodide.js';
+        s.onload = start;
+        s.onerror = () => reject(new Error('pyodide'));
+        document.head.appendChild(s);
+      }).catch((e) => { pyodidePromise = null; throw e; });
+    }
+    return pyodidePromise;
+  }
+
+  function setup(root: HTMLElement) {
+    if (root.dataset.ready) return;
+    root.dataset.ready = '1';
+    const t = JSON.parse(root.dataset.i18n || '{}');
+    const out = root.querySelector<HTMLElement>('[data-out]')!;
+    const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+    const input = root.querySelector<HTMLInputElement>('[data-input]')!;
+    const runBtn = root.querySelector<HTMLButtonElement>('[data-run]')!;
+    const runLabel = root.querySelector<HTMLElement>('[data-run-label]')!;
+    let pending: ((v: string) => void) | null = null;
+    let session = 0;
+
+    const write = (text: string, cls?: string) => {
+      const span = document.createElement('span');
+      if (cls) span.className = cls;
+      span.textContent = text;
+      out.appendChild(span);
+      out.scrollTop = out.scrollHeight;
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!pending) return;
+      const value = input.value;
+      write(value + '\n', 'echo');
+      input.value = '';
+      const done = pending;
+      pending = null;
+      done(value);
+    });
+
+    async function run() {
+      const my = ++session;
+      if (pending) { const p = pending; pending = null; p('\u0000__stop__'); }
+      out.textContent = '';
+      runBtn.disabled = true;
+      runLabel.textContent = t.restart;
+      write(t.loading + '\n', 'sys');
+      let py: Pyodide;
+      try {
+        py = await loadPyodideOnce();
+      } catch {
+        out.textContent = '';
+        write(t.error + '\n', 'err');
+        runBtn.disabled = false;
+        runLabel.textContent = t.run;
+        return;
+      }
+      if (my !== session) return;
+      out.textContent = '';
+      form.hidden = false;
+      runBtn.disabled = false;
+
+      py.setStdout({ batched: (s) => { if (my === session) write(s + '\n'); } });
+      py.setStderr({ batched: (s) => { if (my === session) write(s + '\n', 'err'); } });
+
+      // Sistema de archivos limpio en cada ejecución.
+      const dir = `/home/pyodide/demo${my}`;
+      py.FS.mkdirTree(dir);
+      py.FS.chdir(dir);
+      const files = JSON.parse(root.dataset.files || '{}') as Record<string, string>;
+      for (const [name, content] of Object.entries(files)) py.FS.writeFile(`${dir}/${name}`, content);
+
+      const source = await fetch(root.dataset.src!).then((r) => r.text());
+      const scope = py.runPython('dict()') as unknown;
+      const entrada = (prompt = '') => new Promise<string>((resolve) => {
+        if (prompt) write(String(prompt));
+        input.focus({ preventScroll: true });
+        pending = (v) => {
+          if (v === '\u0000__stop__' || my !== session) return; // ejecución reemplazada: queda en espera para siempre
+          resolve(v);
+        };
+      });
+      (scope as { set: (k: string, v: unknown) => void }).set('__entrada_web__', entrada);
+      (scope as { set: (k: string, v: unknown) => void }).set('__name__', '__main__');
+      py.globals.set('__codigo__', source);
+      try {
+        const transformed = py.runPython(TRANSFORM + '\n_hacer_async(__codigo__)') as string;
+        await py.runPythonAsync(transformed, { globals: scope });
+        if (my === session) { write('\n' + t.ended + '\n', 'sys'); form.hidden = true; }
+      } catch (e) {
+        if (my === session) { write(String((e as Error).message || e) + '\n', 'err'); form.hidden = true; }
+      }
+    }
+
+    runBtn.addEventListener('click', run);
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('[data-pydemo]').forEach(setup);
+  });
+</script>
+
+<style>
+  .pydemo { border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; background: #0d161d; color: #dfe7ea; box-shadow: var(--shadow); }
+  .bar { display: flex; align-items: center; gap: 0.85rem; padding: 0.6rem 0.75rem 0.6rem 1rem; background: #13212b; border-bottom: 1px solid #22374a; }
+  .dots { display: inline-flex; gap: 6px; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; background: #31495c; }
+  .title { font-size: 0.78rem; color: #94a0a9; margin-right: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .run { --btn-bg: #6cc9bc; --btn-fg: #0e1820; flex: none; }
+  .run:hover { color: #0e1820; }
+  .run::after { background: #9bddd3; }
+  .out { margin: 0; height: 22rem; overflow: auto; padding: 1rem 1.1rem; font: 0.85rem/1.55 var(--font-mono); white-space: pre-wrap; word-break: break-word; }
+  .out:focus-visible { outline: 2px solid #6cc9bc; outline-offset: -2px; border-radius: 0; }
+  .out :global(.echo) { color: #6cc9bc; }
+  .out :global(.sys) { color: #94a0a9; font-style: italic; }
+  .out :global(.err) { color: #f0a58f; }
+  .in { display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.75rem; border-top: 1px solid #22374a; background: #111e27; }
+  .in[hidden] { display: none; }
+  .prompt { color: #6cc9bc; }
+  .in input { flex: 1; min-width: 0; padding: 0.55rem 0.7rem; border: 1px solid #31495c; border-radius: 8px; background: #0d161d; color: #ece8df; font: 0.9rem var(--font-mono); }
+  .in input:focus { outline: 2px solid #6cc9bc; outline-offset: 1px; }
+  .send { padding: 0.55rem 0.9rem; border: 1px solid #31495c; border-radius: 8px; background: #192b37; color: #ece8df; font: 600 0.85rem var(--font-body); cursor: pointer; }
+  .send:hover { border-color: #6cc9bc; }
+  .hint { padding: 0.6rem 1rem; font-size: 0.8rem; color: #94a0a9; border-top: 1px solid #22374a; background: #13212b; }
+</style>

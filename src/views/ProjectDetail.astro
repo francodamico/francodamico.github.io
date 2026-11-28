@@ -1,0 +1,128 @@
+---
+import PageHead from '../components/PageHead.astro';
+import Stage from '../components/Stage.astro';
+import Gallery from '../components/Gallery.astro';
+import Icon from '../components/Icon.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { href, type Lang } from '../i18n';
+import { u } from '../i18n/ui';
+import { projects, type Project } from '../data/projects';
+
+interface Props { lang: Lang; project: Project }
+const { lang, project: p } = Astro.props;
+const es = lang === 'es';
+const idx = projects.findIndex((x) => x.slug === p.slug);
+const next = projects[(idx + 1) % projects.length];
+
+const sections = [
+  { n: '01', title: es ? 'La idea' : 'The idea', body: p.origin[lang] },
+  { n: '02', title: es ? 'La solución' : 'The solution', body: p.solution[lang] },
+];
+---
+<PageHead
+  eyebrow={`${p.number} · ${p.category[lang]}`}
+  title={p.name}
+  lead={p.tagline[lang]}
+  back={{ href: href('projects', lang), label: `${u('backTo', lang)} ${u('projects', lang).toLowerCase()}` }}
+>
+  <div class="head-meta" data-reveal style="--d:3">
+    <span class="badge badge--progress">{p.status[lang]}</span>
+    {p.studio && <span class="mono muted">{p.studio}</span>}
+    {p.link && <a class="btn btn--small" href={p.link.url} target="_blank" rel="noopener">{p.link.label[lang]} <Icon name="external" /></a>}
+  </div>
+</PageHead>
+
+<div class="container case">
+  <div class="main">
+    {sections.map((s) => (
+      <section class="block" data-reveal>
+        <p class="mono n">{s.n}</p>
+        <h2>{s.title}</h2>
+        <p class="body">{s.body}</p>
+      </section>
+    ))}
+
+    <section class="block" data-reveal>
+      <p class="mono n">03</p>
+      <h2>{es ? 'Cómo funciona' : 'How it works'}</h2>
+      <ul class="list-check">{p.howItWorks[lang].map((h) => <li>{h}</li>)}</ul>
+    </section>
+
+    <section class="block" data-reveal>
+      <p class="mono n">04</p>
+      <h2>{es ? 'Características implementadas' : 'Implemented features'}</h2>
+      <ul class="list-check list-cols">{p.features[lang].map((f) => <li>{f}</li>)}</ul>
+    </section>
+
+    {p.media.length > 0 && (
+      <section class="block">
+        <p class="mono n">05</p>
+        <h2>{u('gallery', lang)}</h2>
+        <Gallery media={p.media} lang={lang} />
+      </section>
+    )}
+
+    <section class="block" data-reveal>
+      <p class="mono n">{p.media.length > 0 ? '06' : '05'}</p>
+      <h2>{es ? 'Mi participación' : 'My role'}</h2>
+      <ol class="role">{p.role[lang].map((r, i) => <li><span class="mono">{String(i + 1).padStart(2, '0')}</span>{r}</li>)}</ol>
+    </section>
+
+    <section class="block" data-reveal>
+      <p class="mono n">{p.media.length > 0 ? '07' : '06'}</p>
+      <h2>{es ? 'Resultados y estado' : 'Results and status'}</h2>
+      <ul class="list-check">{p.results[lang].map((r) => <li>{r}</li>)}</ul>
+      <div class="stage-wrap"><Stage stage={p.stage} lang={lang} /></div>
+    </section>
+  </div>
+
+  <aside class="side">
+    <div class="card sheet" data-reveal>
+      <p class="mono sheet-title">{es ? 'Ficha técnica' : 'Fact sheet'}</p>
+      <dl class="facts">
+        {p.facts.map((f) => <div><dt>{f.label[lang]}</dt><dd>{f.value[lang]}</dd></div>)}
+        <div><dt>{u('status', lang)}</dt><dd>{p.status[lang]}</dd></div>
+      </dl>
+      <p class="mono sheet-title tech-title">{es ? 'Tecnologías' : 'Technologies'}</p>
+      <ul class="tags">{p.tech.map((t) => <li class="tag">{t}</li>)}</ul>
+      <p class="privacy"><Icon name="lock" /> <span>{p.privacy[lang]}</span></p>
+    </div>
+  </aside>
+</div>
+
+{projects.length > 1 && (
+  <nav class="container next" aria-label={es ? 'Siguiente proyecto' : 'Next project'}>
+    <a class="card card--link next-card" href={href(`project:${next.slug}`, lang)}>
+      <span class="mono muted">{es ? 'Siguiente proyecto' : 'Next project'}</span>
+      <span class="next-name">{next.name} <Icon name="arrow" /></span>
+    </a>
+  </nav>
+)}
+
+<ContactBand lang={lang} />
+
+<style>
+  .head-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.75rem; }
+  .case { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  .main { display: grid; gap: clamp(2.5rem, 5vw, 3.5rem); }
+  .block { display: grid; gap: 0.9rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .n { color: var(--accent); }
+  .block h2 { font-size: clamp(1.45rem, 2.4vw, 1.85rem); }
+  .body { font-size: 1.08rem; color: var(--ink-2); max-width: 65ch; }
+  .role { list-style: none; display: grid; gap: 0.6rem; }
+  .role li { display: flex; gap: 1rem; color: var(--ink-2); }
+  .role .mono { color: var(--muted); padding-top: 0.15rem; }
+  .stage-wrap { margin-top: 1rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
+  .side { position: sticky; top: calc(var(--header-h) + 1.5rem); }
+  .sheet { display: grid; gap: 1rem; }
+  .sheet-title { color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.74rem; }
+  .tech-title { margin-top: 0.5rem; }
+  .privacy { display: flex; gap: 0.6rem; font-size: 0.86rem; color: var(--muted); padding-top: 1rem; border-top: 1px dashed var(--line); }
+  .privacy :global(svg) { width: 17px; height: 17px; flex: none; margin-top: 0.15rem; color: var(--accent); }
+  .next { margin-top: clamp(3rem, 7vw, 5rem); }
+  .next-card { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; text-decoration: none; }
+  .next-name { display: inline-flex; align-items: center; gap: 0.75rem; font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2.2rem); }
+  .next-name :global(svg) { width: 0.8em; height: 0.8em; color: var(--accent); transition: transform 0.4s var(--ease-out); }
+  .next-card:hover .next-name :global(svg) { transform: translateX(6px); }
+  @media (max-width: 900px) { .case { grid-template-columns: 1fr; } .side { position: static; order: -1; } }
+</style>

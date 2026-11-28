@@ -1,0 +1,25 @@
+{
+  "name": "franco-damico-portafolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build && node scripts/check-pending.mjs",
+    "preview": "astro preview",
+    "check": "astro check",
+    "cv": "node scripts/build-cv.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.2.0",
+    "@fontsource-variable/inter": "^5.2.0",
+    "@fontsource-variable/jetbrains-mono": "^5.2.0",
+    "astro": "5.18.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@types/node": "^22.20.5",
+    "playwright-core": "^1.65.1",
+    "typescript": "^5.6.0"
+  }
+}

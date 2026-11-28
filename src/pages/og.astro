@@ -1,0 +1,36 @@
+---
+/** Imagen para redes sociales (1200×630). La captura la genera scripts/build-cv.mjs. */
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import { site } from '../data/site';
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>{site.name}</title>
+    <style>
+      html, body { margin: 0; }
+      body { width: 1200px; height: 630px; background: #0e1820; color: #ece8df; font-family: 'Inter Variable', sans-serif; position: relative; overflow: hidden; }
+      .glow { position: absolute; inset: 0; background: radial-gradient(70% 90% at 100% 0%, rgba(108, 201, 188, 0.28), transparent 60%); }
+      .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 40px 40px; -webkit-mask-image: linear-gradient(to left, #000, transparent 70%); }
+      .wrap { position: absolute; inset: 90px; display: flex; flex-direction: column; justify-content: space-between; }
+      .eyebrow { font-family: 'JetBrains Mono Variable', monospace; letter-spacing: .1em; text-transform: uppercase; color: #6cc9bc; font-size: 22px; }
+      h1 { font-family: 'Fraunces Variable', serif; font-weight: 400; font-size: 118px; letter-spacing: -.035em; line-height: 1; margin: 18px 0 0; }
+      p { margin: 26px 0 0; font-size: 28px; color: #bcc5cc; }
+    </style>
+  </head>
+  <body>
+    <div class="glow"></div><div class="grid"></div>
+    <div class="wrap">
+      <svg width="96" height="96" viewBox="0 0 48 48" fill="none"><rect x="1.5" y="1.5" width="45" height="45" rx="13" stroke="#31495c" stroke-width="1.2"/><path d="M13 35V13h13c6.6 0 10.5 4.5 10.5 11S32.6 35 26 35h-3.5V13" stroke="#ece8df" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 23.6h5.6" stroke="#ece8df" stroke-width="2.6" stroke-linecap="round"/><circle cx="17.6" cy="35" r="1.7" fill="#6cc9bc"/></svg>
+      <div>
+        <div class="eyebrow">{site.role.es}</div>
+        <h1>{site.name}</h1>
+        <p>Soporte técnico · Desarrollo de software · IA aplicada</p>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,69 @@
+---
+/**
+ * Generador de todas las páginas del sitio en los dos idiomas.
+ * No hace falta tocar este archivo para agregar contenido.
+ */
+import Base from '../../layouts/Base.astro';
+import Home from '../../views/Home.astro';
+import About from '../../views/About.astro';
+import Education from '../../views/Education.astro';
+import Experience from '../../views/Experience.astro';
+import Skills from '../../views/Skills.astro';
+import AI from '../../views/AI.astro';
+import Projects from '../../views/Projects.astro';
+import ProjectDetail from '../../views/ProjectDetail.astro';
+import Coursework from '../../views/Coursework.astro';
+import Contact from '../../views/Contact.astro';
+import CV from '../../views/CV.astro';
+import { allRouteKeys, languages, slugFor, type Lang, type RouteKey } from '../../i18n';
+import { u } from '../../i18n/ui';
+import { site } from '../../data/site';
+import { projects } from '../../data/projects';
+import { coursework } from '../../data/education';
+
+export function getStaticPaths() {
+  return languages.flatMap((lang) =>
+    allRouteKeys().map((key) => ({
+      params: { lang, path: slugFor(key)[lang] || undefined },
+      props: { key },
+    })),
+  );
+}
+
+const lang = Astro.params.lang as Lang;
+const { key } = Astro.props as { key: RouteKey };
+const es = lang === 'es';
+
+const project = key.startsWith('project:') ? projects.find((p) => `project:${p.slug}` === key) : undefined;
+const work = key.startsWith('work:') ? coursework.find((w) => `work:${w.slug}` === key) : undefined;
+
+const meta: Record<string, { title?: string; description: string }> = {
+  home: { description: `${site.name}: ${site.role[lang]}. ${site.focus[lang].join(', ')}.` },
+  about: { title: u('about', lang), description: es ? 'Quién es Franco Damico, cómo trabaja y qué busca.' : 'Who Franco Damico is, how he works and what he is looking for.' },
+  education: { title: u('education', lang), description: es ? 'Analista de Sistemas en el ISIV, curso de Help Desk de la UTN y formación complementaria.' : 'Systems Analyst degree at ISIV, UTN Help Desk course and additional training.' },
+  experience: { title: u('experience', lang), description: es ? 'Experiencia laboral y competencias transferibles a IT.' : 'Work experience and skills that transfer to IT.' },
+  skills: { title: u('skills', lang), description: es ? 'Programación, bases de datos, soporte técnico, testing y más.' : 'Programming, databases, IT support, testing and more.' },
+  ai: { title: u('ai', lang), description: es ? 'Uso práctico y responsable de inteligencia artificial generativa.' : 'Practical, responsible use of generative AI.' },
+  projects: { title: u('projects', lang), description: es ? 'Tower of the Last Rune y Filevo: estudios de caso.' : 'Tower of the Last Rune and Filevo: case studies.' },
+  contact: { title: u('contact', lang), description: es ? 'Contacto profesional de Franco Damico.' : 'Professional contact for Franco Damico.' },
+  cv: { title: u('cv', lang), description: es ? 'Currículum de Franco Damico en PDF.' : 'Franco Damico’s résumé in PDF.' },
+};
+const m = project
+  ? { title: project.name, description: project.tagline[lang] }
+  : work
+    ? { title: work.name[lang], description: work.summary[lang] }
+    : meta[key];
+---
+<Base lang={lang} routeKey={key} title={m.title} description={m.description}>
+  {key === 'home' && <Home lang={lang} />}
+  {key === 'about' && <About lang={lang} />}
+  {key === 'education' && <Education lang={lang} />}
+  {key === 'experience' && <Experience lang={lang} />}
+  {key === 'skills' && <Skills lang={lang} />}
+  {key === 'ai' && <AI lang={lang} />}
+  {key === 'projects' && <Projects lang={lang} />}
+  {key === 'contact' && <Contact lang={lang} />}
+  {key === 'cv' && <CV lang={lang} />}
+  {project && <ProjectDetail lang={lang} project={project} />}
+  {work && <Coursework lang={lang} work={work} />}
+</Base>

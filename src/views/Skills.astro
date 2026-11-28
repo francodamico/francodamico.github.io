@@ -1,0 +1,80 @@
+---
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { href, type Lang } from '../i18n';
+import { skillGroups, levelLabel } from '../data/skills';
+import { aiTools } from '../data/ai';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === 'es';
+---
+<PageHead
+  eyebrow={es ? 'Conocimientos técnicos' : 'Technical skills'}
+  title={es ? 'Conocimientos organizados por área' : 'Skills by area'}
+  lead={es ? 'Sin porcentajes inventados: cada área indica si ya la apliqué en trabajos o proyectos, o si la estoy aprendiendo ahora.' : 'No made-up percentages: each area shows whether I have applied it in coursework or projects, or am learning it right now.'}
+>
+  <ul class="legend" data-reveal style="--d:3">
+    <li><span class="lv applied"></span>{levelLabel.applied[lang]}</li>
+    <li><span class="lv learning"></span>{levelLabel.learning[lang]}</li>
+  </ul>
+</PageHead>
+
+<section class="container">
+  <div class="grid skills">
+    {skillGroups.map((g, i) => (
+      <article class="card skill" id={g.id} data-reveal style={`--d:${i % 3}`}>
+        <header>
+          <span class="mark" aria-hidden="true">{g.mark}</span>
+          <div>
+            <h2>{g.name[lang]}</h2>
+            <p class:list={['level', g.level]}><span class:list={['lv', g.level]}></span>{levelLabel[g.level][lang]}</p>
+          </div>
+        </header>
+        <ul class="tags">{g.items[lang].map((it) => <li class="tag">{it}</li>)}</ul>
+        {g.evidence && <p class="evidence">{g.evidence[lang]}</p>}
+      </article>
+    ))}
+
+    <article class="card card--link skill ai" data-reveal>
+      <header>
+        <span class="mark" aria-hidden="true">IA</span>
+        <div>
+          <h2><a class="cover" href={href('ai', lang)}>{es ? 'Inteligencia artificial aplicada' : 'Applied artificial intelligence'}</a></h2>
+          <p class="level applied"><span class="lv applied"></span>{levelLabel.applied[lang]}</p>
+        </div>
+      </header>
+      <ul class="tags">{aiTools.map((t) => <li class="tag">{t}</li>)}</ul>
+      <span class="link-arrow">{es ? 'Cómo la aplico' : 'How I use it'} <Icon name="arrow" /></span>
+    </article>
+  </div>
+</section>
+
+<ContactBand lang={lang} />
+
+<style>
+  .legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.5rem; font-size: 0.9rem; color: var(--ink-2); }
+  .legend li { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .lv { display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .lv.applied { background: var(--accent); }
+  .lv.learning { border: 1.5px solid var(--accent); background: transparent; }
+
+  .skills { grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); }
+  .skill { display: grid; gap: 1.1rem; align-content: start; scroll-margin-top: calc(var(--header-h) + 1.5rem); }
+  .skill:target { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .skill header { display: flex; gap: 1rem; align-items: center; }
+  .skill h2 { font-size: 1.3rem; }
+  .skill h2 a { text-decoration: none; }
+  .level { display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 0.3rem; font-size: 0.82rem; color: var(--muted); }
+  .mark {
+    display: grid; place-items: center; flex: none;
+    width: 52px; height: 52px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--bg);
+    font-family: var(--font-mono); font-weight: 600; font-size: 0.92rem; color: var(--accent);
+    transition: background 0.35s, color 0.35s, transform 0.5s var(--ease-out), border-color 0.35s;
+  }
+  .skill:hover .mark { background: var(--accent); color: var(--bg); border-color: var(--accent); transform: rotate(-4deg); }
+  .evidence { font-size: 0.88rem; color: var(--muted); padding-top: 0.9rem; border-top: 1px dashed var(--line); }
+  .ai { background: radial-gradient(80% 120% at 100% 0%, var(--accent-soft), transparent 60%), var(--surface); }
+</style>

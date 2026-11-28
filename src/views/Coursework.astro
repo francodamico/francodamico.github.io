@@ -1,0 +1,128 @@
+---
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import ContactBand from '../components/ContactBand.astro';
+import PythonDemo from '../components/PythonDemo.astro';
+import { asset, href, type Lang } from '../i18n';
+import { degree, coursework, type Coursework } from '../data/education';
+
+interface Props { lang: Lang; work: Coursework }
+const { lang, work: w } = Astro.props;
+const es = lang === 'es';
+
+const idx = coursework.findIndex((x) => x.slug === w.slug);
+const next = coursework.length > 1 ? coursework[(idx + 1) % coursework.length] : undefined;
+
+// Solo se muestran las secciones que tienen contenido.
+const blocks = [
+  { title: es ? 'El problema' : 'The problem', text: w.problem?.[lang] },
+  { title: es ? 'La solución' : 'The solution', text: w.solution?.[lang] },
+  { title: es ? 'Contexto' : 'Context', text: w.context?.[lang] },
+].filter((b) => b.text);
+let n = 0;
+const num = () => String(++n).padStart(2, '0');
+---
+<PageHead
+  eyebrow={`${degree.short[lang]} · ${w.kind[lang]}${w.year ? ` · ${w.year}` : ''}`}
+  title={w.name[lang]}
+  lead={w.summary[lang]}
+  back={{ href: href('education', lang, 'proyectos-carrera'), label: es ? 'Volver a los proyectos de la carrera' : 'Back to degree projects' }}
+>
+  <div class="head-actions" data-reveal style="--d:3">
+    {w.product && <span class="mono muted">{w.product}</span>}
+    {w.demo && <a class="btn btn--small" href="#probar"><Icon name="play" /> {es ? 'Probar ahora' : 'Try it now'}</a>}
+    {w.code && <a class="btn btn--small btn--ghost" href={w.code} target="_blank" rel="noopener"><Icon name="github" /> {es ? 'Ver código en GitHub' : 'View code on GitHub'}</a>}
+  </div>
+</PageHead>
+
+{w.demo && (
+  <section class="container demo" id="probar" aria-labelledby="demo-title">
+    <div class="demo-head">
+      <h2 id="demo-title">{es ? 'Probalo acá mismo' : 'Try it right here'}</h2>
+      <p class="muted">{es ? 'Es el programa original, sin cambios. Presioná «Ejecutar programa» y usá el menú escribiendo los números de cada opción.' : 'This is the original program, unchanged. Press “Run program” and use the menu by typing each option’s number.'}</p>
+    </div>
+    <PythonDemo file={w.demo.file} files={w.demo.files} lang={lang} />
+  </section>
+)}
+
+<div class="container work">
+  <div class="main">
+    {blocks.map((b) => (
+      <section class="block" data-reveal><p class="mono n">{num()}</p><h2>{b.title}</h2><p>{b.text}</p></section>
+    ))}
+    {w.features && (
+      <section class="block" data-reveal><p class="mono n">{num()}</p><h2>{es ? 'Funcionalidades' : 'Features'}</h2><ul class="list-check list-cols">{w.features[lang].map((f) => <li>{f}</li>)}</ul></section>
+    )}
+    {w.snippet && (
+      <section class="block" data-reveal>
+        <p class="mono n">{num()}</p>
+        <h2>{w.snippet.title[lang]}</h2>
+        <pre class="code" tabindex="0"><code data-lang={w.snippet.lang}>{w.snippet.code}</code></pre>
+      </section>
+    )}
+    {w.tests && (
+      <section class="block" data-reveal><p class="mono n">{num()}</p><h2>{es ? 'Pruebas para comprobarlo' : 'Tests to verify it'}</h2><ol class="steps">{w.tests[lang].map((r) => <li>{r}</li>)}</ol></section>
+    )}
+    {w.images && w.images.length > 0 && (
+      <section class="block">
+        <p class="mono n">{num()}</p>
+        <h2>{es ? 'Capturas' : 'Screenshots'}</h2>
+        <div class="shots">{w.images.map((im) => <img src={asset(im.src)} alt={im.alt[lang]} width={im.width} height={im.height} loading="lazy" decoding="async" />)}</div>
+      </section>
+    )}
+    {w.run && (
+      <section class="block" data-reveal><p class="mono n">{num()}</p><h2>{es ? 'Cómo ejecutarlo' : 'How to run it'}</h2><ol class="steps">{w.run[lang].map((r) => <li>{r}</li>)}</ol></section>
+    )}
+  </div>
+  <aside class="card side" data-reveal>
+    <p class="mono label">{es ? 'Ficha' : 'Fact sheet'}</p>
+    <dl class="facts">
+      <div><dt>{es ? 'Tipo' : 'Type'}</dt><dd>{w.kind[lang]}</dd></div>
+      <div><dt>{es ? 'Carrera' : 'Degree'}</dt><dd>{degree.short[lang]} · {degree.institution}</dd></div>
+      {w.year && <div><dt>{es ? 'Año' : 'Year'}</dt><dd>{w.year}</dd></div>}
+    </dl>
+    <p class="mono label">{es ? 'Tecnologías' : 'Technologies'}</p>
+    <ul class="tags">{w.tech.map((t) => <li class="tag">{t}</li>)}</ul>
+    {w.code && <a class="btn btn--small side-btn" href={w.code} target="_blank" rel="noopener"><Icon name="github" /> {es ? 'Repositorio en GitHub' : 'GitHub repository'} <Icon name="external" /></a>}
+  </aside>
+</div>
+
+{next && (
+  <nav class="container next" aria-label={es ? 'Siguiente proyecto' : 'Next project'}>
+    <a class="card card--link next-card" href={href(`work:${next.slug}`, lang)}>
+      <span class="mono muted">{es ? 'Siguiente proyecto de la carrera' : 'Next degree project'}</span>
+      <span class="next-name">{next.name[lang]} <Icon name="arrow" /></span>
+    </a>
+  </nav>
+)}
+
+<ContactBand lang={lang} />
+
+<style>
+  .head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: 1.75rem; }
+  .demo { margin-bottom: clamp(3rem, 6vw, 4.5rem); scroll-margin-top: calc(var(--header-h) + 1rem); }
+  .demo-head { margin-bottom: 1.25rem; }
+  .demo-head h2 { font-size: clamp(1.45rem, 2.4vw, 1.85rem); }
+  .demo-head p { margin-top: 0.5rem; max-width: 65ch; }
+  .work { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  .main { display: grid; gap: 2.5rem; min-width: 0; }
+  .block { display: grid; gap: 0.8rem; padding-top: 1.5rem; border-top: 1px solid var(--line); min-width: 0; }
+  .n { color: var(--accent); }
+  .block h2 { font-size: clamp(1.35rem, 2.2vw, 1.6rem); }
+  .block > p:not(.n) { color: var(--ink-2); max-width: 65ch; }
+  .code { margin: 0; padding: 1.1rem 1.25rem; border-radius: var(--radius-sm); background: #0d161d; color: #dfe7ea; border: 1px solid var(--line-strong); font: 0.82rem/1.6 var(--font-mono); overflow-x: auto; }
+  .steps { padding-left: 1.25rem; display: grid; gap: 0.45rem; color: var(--ink-2); }
+  .steps li::marker { color: var(--accent); font-family: var(--font-mono); font-size: 0.85em; }
+  .shots { display: grid; gap: 1rem; }
+  .shots img { border: 1px solid var(--line); border-radius: var(--radius-sm); }
+  .side { display: grid; gap: 1rem; position: sticky; top: calc(var(--header-h) + 1.5rem); }
+  .label { color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.74rem; }
+  .side-btn { justify-content: center; }
+  .side-btn :global(.icon-external) { width: 0.9em; height: 0.9em; opacity: 0.7; }
+  .next { margin-top: clamp(3rem, 7vw, 5rem); }
+  .next-card { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; text-decoration: none; }
+  .next-name { display: inline-flex; align-items: center; gap: 0.75rem; font-family: var(--font-display); font-size: clamp(1.35rem, 2.6vw, 1.9rem); }
+  .next-name :global(svg) { width: 0.8em; height: 0.8em; color: var(--accent); transition: transform 0.4s var(--ease-out); }
+  .next-card:hover .next-name :global(svg) { transform: translateX(6px); }
+  @media (max-width: 860px) { .work { grid-template-columns: 1fr; } .side { position: static; order: -1; } }
+</style>

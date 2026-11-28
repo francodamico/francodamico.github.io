@@ -1,0 +1,48 @@
+---
+/**
+ * Monograma FD — sello personal.
+ * La barra superior de la F se continúa en el arco de la D: un solo trazo
+ * une las dos letras. El punto marca el espacio entre ambas.
+ */
+interface Props {
+  size?: number;
+  animate?: boolean;
+  framed?: boolean;
+  class?: string;
+  label?: string;
+}
+const { size = 40, animate = false, framed = true, class: className, label } = Astro.props;
+---
+<svg
+  class:list={['monogram', className, { 'monogram--animate': animate }]}
+  width={size}
+  height={size}
+  viewBox="0 0 48 48"
+  fill="none"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+>
+  {framed && <rect class="mg-frame" x="1.5" y="1.5" width="45" height="45" rx="13" pathLength="1" />}
+  <path class="mg-stroke mg-main" d="M13 35V13h13c6.6 0 10.5 4.5 10.5 11S32.6 35 26 35h-3.5V13" pathLength="1" />
+  <path class="mg-stroke mg-bar" d="M13 23.6h5.6" pathLength="1" />
+  <circle class="mg-dot" cx="17.6" cy="35" r="1.7" />
+</svg>
+
+<style>
+  .monogram { overflow: visible; }
+  .mg-frame { stroke: var(--line-strong); stroke-width: 1.2; }
+  .mg-stroke { stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .mg-dot { fill: var(--accent); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .monogram--animate .mg-stroke,
+    .monogram--animate .mg-frame { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    .monogram--animate .mg-frame { animation: mg-draw 1.1s 0.05s var(--ease-out) forwards; }
+    .monogram--animate .mg-main { animation: mg-draw 0.95s 0.2s var(--ease-out) forwards; }
+    .monogram--animate .mg-bar { animation: mg-draw 0.45s 0.75s var(--ease-out) forwards; }
+    .monogram--animate .mg-dot { transform-origin: 17.6px 35px; transform: scale(0); animation: mg-pop 0.5s 1s var(--ease-out) forwards; }
+  }
+  @keyframes mg-draw { to { stroke-dashoffset: 0; } }
+  @keyframes mg-pop { 60% { transform: scale(1.35); } to { transform: scale(1); } }
+</style>

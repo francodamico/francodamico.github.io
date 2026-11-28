@@ -1,0 +1,87 @@
+---
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { href, type Lang } from '../i18n';
+import { u } from '../i18n/ui';
+import { aiTools, aiIntro, aiCompetencies, aiMethod, aiInPractice } from '../data/ai';
+import { projects } from '../data/projects';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === 'es';
+---
+<PageHead
+  eyebrow={es ? 'Inteligencia artificial aplicada' : 'Applied artificial intelligence'}
+  title={es ? 'La IA como herramienta, con criterio propio' : 'AI as a tool, guided by my own judgment'}
+  lead={aiIntro[lang]}
+  back={{ href: href('skills', lang), label: `${u('backTo', lang)} ${u('skills', lang).toLowerCase()}` }}
+>
+  <ul class="tags tools" data-reveal style="--d:3">{aiTools.map((t) => <li class="tag">{t}</li>)}</ul>
+</PageHead>
+
+<section class="container" aria-labelledby="method-title">
+  <div class="section-head"><div>
+    <p class="eyebrow">{es ? 'Método' : 'Method'}</p>
+    <h2 id="method-title">{es ? 'Cómo trabajo con IA' : 'How I work with AI'}</h2>
+  </div></div>
+  <ol class="method">
+    {aiMethod.map((m, i) => (
+      <li data-reveal style={`--d:${i}`}>
+        <span class="step mono">0{i + 1}</span>
+        <h3>{m.title[lang]}</h3>
+        <p>{m.text[lang]}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<section class="section container" aria-labelledby="practice-title">
+  <div class="section-head"><div>
+    <p class="eyebrow">{es ? 'En la práctica' : 'In practice'}</p>
+    <h2 id="practice-title">{es ? 'Dónde se puede ver aplicado' : 'Where you can see it applied'}</h2>
+  </div></div>
+  <div class="grid grid--2">
+    {aiInPractice.map((a, i) => {
+      const p = projects.find((x) => x.slug === a.project)!;
+      return (
+        <article class="card card--link" data-reveal style={`--d:${i}`}>
+          <p class="mono muted">{p.number} · {p.category[lang]}</p>
+          <h3 class="ph"><a class="cover" href={href(`project:${p.slug}`, lang)}>{p.name}</a></h3>
+          <p class="pt">{a.text[lang]}</p>
+          <span class="link-arrow">{u('seeCase', lang)} <Icon name="arrow" /></span>
+        </article>
+      );
+    })}
+  </div>
+</section>
+
+<section class="container" aria-labelledby="comp-title">
+  <div class="card comps" data-reveal>
+    <h2 id="comp-title">{es ? 'Competencias' : 'Competencies'}</h2>
+    <ul class="list-check list-cols">{aiCompetencies[lang].map((c) => <li>{c}</li>)}</ul>
+    <p class="honest">{es
+      ? 'No me presento como especialista ni ingeniero de IA: represento un uso práctico, estratégico y responsable de herramientas generativas.'
+      : 'I don’t present myself as an AI specialist or engineer: this reflects practical, strategic and responsible use of generative tools.'}</p>
+  </div>
+</section>
+
+<ContactBand lang={lang} />
+
+<style>
+  .tools { margin-top: 1.5rem; }
+  .method { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border-top: 1px solid var(--line); }
+  .method li { padding: 1.5rem 1.25rem 0 0; display: grid; gap: 0.6rem; align-content: start; position: relative; }
+  .method li::before { content: ''; position: absolute; top: -1px; left: 0; width: 2.5rem; height: 2px; background: var(--accent); }
+  .step { color: var(--accent); }
+  .method h3 { font-size: 1.2rem; }
+  .method p { font-size: 0.95rem; color: var(--ink-2); }
+  .ph { font-size: 1.5rem; margin-block: 0.5rem 0.75rem; }
+  .ph a { text-decoration: none; }
+  .pt { color: var(--ink-2); margin-bottom: 1rem; }
+  .comps { padding: clamp(1.5rem, 4vw, 2.5rem); display: grid; gap: 1.5rem; }
+  .comps h2 { font-size: 1.6rem; }
+  .honest { font-size: 0.93rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1.25rem; }
+  @media (max-width: 960px) { .method { grid-template-columns: repeat(2, 1fr); row-gap: 1.5rem; } .method li { border-top: 1px solid var(--line); } }
+  @media (max-width: 540px) { .method { grid-template-columns: 1fr; } }
+</style>
