@@ -1,0 +1,24 @@
+name: Preparar repositorio
+on:
+  push:
+    paths: ['contenido.tar.xz']
+permissions:
+  contents: write
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Descomprimir el contenido
+        run: |
+          tar -xJf contenido.tar.xz
+          git rm -q contenido.tar.xz
+          npm install --package-lock-only --ignore-scripts
+          git config user.name "Franco Damico"
+          git config user.email "103607304+francodamico@users.noreply.github.com"
+          git add -A
+          git commit -m "Código fuente del portafolio"
+          git push
