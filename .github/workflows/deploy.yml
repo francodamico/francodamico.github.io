@@ -37,11 +37,6 @@ jobs:
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
 
-      - name: Generar el currículum en PDF
-        run: npm run cv
-        env:
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}/
-
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
