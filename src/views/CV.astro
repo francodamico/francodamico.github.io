@@ -20,6 +20,7 @@ const pdf = (l: Lang) => asset(`cv/Franco-Damico-CV-${l.toUpperCase()}.pdf`);
 const portfolio = new URL(href('home', lang), Astro.site);
 const showPortfolio = !['localhost', '127.0.0.1'].includes(portfolio.hostname);
 const current = degree.years.find((y) => y.status === 'in-progress');
+const lastDone = [...degree.years].reverse().find((y) => y.status === 'completed');
 const cvWork: Record<string, { tech: string; es: string; en: string }> = {
   'gestor-de-tareas': { tech: 'Python', es: 'Programa de consola para organizar tareas, con menú, validación de cada dato ingresado y guardado en archivo CSV. Se puede probar desde el portafolio.', en: 'Console app to organize tasks, with a menu, validation of every input and CSV storage. Runnable from the portfolio.' },
   'lavafacil-express': { tech: 'Visual Basic .NET · Windows Forms', es: 'Aplicación de escritorio para gestionar los turnos de un lavadero de autos: validación de datos y patentes, agenda de turnos y bajas con confirmación.', en: 'Desktop app to manage a car wash’s appointments: data and license-plate validation, appointment calendar and confirmed cancellations.' },
@@ -90,7 +91,7 @@ const statusText = (s: string) => s === 'completed' ? (es ? 'Completado' : 'Comp
     <h2>{es ? 'Educación y cursos' : 'Education & courses'}</h2>
     <div class="item">
       <div class="row"><h3>{degree.title[lang]} <span class="kind">— {degree.institution}</span></h3><span class="date">{degree.period}</span></div>
-      <p>{current ? (es ? `${current.note?.es ?? 'Cursando'} ${current.label.es.toLowerCase()}` : `${current.note?.en ?? 'In'} ${current.label.en.toLowerCase()}`) : ''}{degree.average && <> · <strong>{es ? 'Promedio general' : 'Overall GPA'}: {es ? degree.average : degree.average.replace(',', '.')}</strong></>}.</p>
+      <p>{current ? (es ? `${current.note?.es ?? 'Cursando'} ${current.label.es.toLowerCase()}` : `${current.note?.en ?? 'In'} ${current.label.en.toLowerCase()}`) : lastDone ? (es ? `${lastDone.label.es} finalizado` : `${lastDone.label.en} completed`) : ''}{degree.average && <> · <strong>{es ? 'Promedio general' : 'Overall GPA'}: {es ? degree.average : degree.average.replace(',', '.')}</strong></>}.</p>
       <p class="tech">{es ? 'Formación en' : 'Coursework in'}: {degree.areas[lang].join(', ')}.</p>
     </div>
     {courses.map((c) => (
