@@ -46,7 +46,7 @@ git push -u origin main
 4. La dirección aparece en **Settings → Pages**.
    > 📌 ANOTAR: **la dirección pública del portafolio**. Es la que va en tu CV, LinkedIn y postulaciones.
 
-Desde ahí, **cada vez que subas un cambio** (`git push`) el sitio se actualiza solo, incluido el PDF del CV.
+Desde ahí, **cada vez que subas un cambio** (`git push`) el sitio se actualiza solo. El PDF del CV es el archivo `public/Franco-Damico.pdf`: para cambiarlo, reemplazá ese archivo.
 
 ---
 
