@@ -17,6 +17,7 @@ const es = lang === 'es';
 const helpDesk = courses.find((c) => c.featured)!;
 const job = jobs[0];
 const currentYear = degree.years.find((y) => y.status === 'in-progress');
+const lastDone = [...degree.years].reverse().find((y) => y.status === 'completed');
 
 const competencies = [
   { mark: 'N1', key: 'skills', hash: 'support', title: es ? 'Soporte técnico' : 'IT support', text: es ? 'Mesa de ayuda Nivel 1: tickets, diagnóstico, resolución o derivación y cierre.' : 'Tier 1 service desk: tickets, diagnosis, resolution or escalation and closure.' },
@@ -50,7 +51,7 @@ const competencies = [
     <dl class="facts">
       <div>
         <dt>{u('education', lang)}</dt>
-        <dd>{degree.short[lang]} · {degree.institution}<br /><span class="muted">{currentYear ? (es ? `${currentYear.note?.es ?? 'Cursando'} ${currentYear.label.es.toLowerCase()}` : `${currentYear.note?.en ?? 'In'} ${currentYear.label.en.toLowerCase()}`) : degree.period}{degree.average && (es ? ` · Promedio ${degree.average}` : ` · GPA ${degree.average.replace(',', '.')}`)}</span></dd>
+        <dd>{degree.short[lang]} · {degree.institution}<br /><span class="muted">{currentYear ? (es ? `${currentYear.note?.es ?? 'Cursando'} ${currentYear.label.es.toLowerCase()}` : `${currentYear.note?.en ?? 'In'} ${currentYear.label.en.toLowerCase()}`) : lastDone ? (es ? `${lastDone.label.es} finalizado` : `${lastDone.label.en} completed`) : degree.period}{degree.average && (es ? ` · Promedio ${degree.average}` : ` · GPA ${degree.average.replace(',', '.')}`)}</span></dd>
       </div>
       <div>
         <dt>{es ? 'Curso' : 'Course'}</dt>
@@ -58,7 +59,7 @@ const competencies = [
       </div>
       <div>
         <dt>{u('experience', lang)}</dt>
-        <dd>{es ? `Supervisión operativa y atención al cliente desde ${job.start}` : `Operations supervision and customer service since ${job.start}`}</dd>
+        <dd>{es ? `Supervisión operativa y atención al cliente (${job.start} – ${job.end ?? 'actualidad'})` : `Operations supervision and customer service (${job.start} – ${job.end ?? 'present'})`}</dd>
       </div>
       <div>
         <dt>{u('availability', lang)}</dt>
