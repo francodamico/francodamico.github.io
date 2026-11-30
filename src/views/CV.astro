@@ -1,8 +1,8 @@
 ---
 /**
  * Currículum en una sola columna, con texto real (compatible con sistemas ATS).
- * El PDF descargable se genera a partir de esta misma página (npm run cv),
- * así la web y el PDF nunca quedan desactualizados entre sí.
+ * El PDF descargable es el currículum oficial (public/Franco-Damico.pdf).
+ * Para actualizarlo, reemplazá ese archivo por el nuevo PDF.
  */
 import Icon from '../components/Icon.astro';
 import { asset, href, type Lang } from '../i18n';
@@ -16,7 +16,7 @@ import { skillGroups } from '../data/skills';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const es = lang === 'es';
-const pdf = (l: Lang) => asset(`cv/Franco-Damico-CV-${l.toUpperCase()}.pdf`);
+const pdf = asset('Franco-Damico.pdf');
 const portfolio = new URL(href('home', lang), Astro.site);
 const showPortfolio = !['localhost', '127.0.0.1'].includes(portfolio.hostname);
 const current = degree.years.find((y) => y.status === 'in-progress');
@@ -33,8 +33,7 @@ const statusText = (s: string) => s === 'completed' ? (es ? 'Completado' : 'Comp
   <h1>{es ? 'Currículum' : 'Résumé'}</h1>
   <p class="lead">{es ? 'Versión en PDF lista para enviar, con texto seleccionable y estructura compatible con sistemas de selección (ATS).' : 'PDF version ready to send, with selectable text and an ATS-friendly structure.'}</p>
   <div class="dl">
-    <a class="btn" href={pdf(lang)} download><Icon name="download" /> {u('downloadCvPdf', lang)}</a>
-    <a class="btn btn--ghost" href={pdf(es ? 'en' : 'es')} download hreflang={es ? 'en' : 'es'}><Icon name="download" /> {es ? 'English version (PDF)' : 'Versión en español (PDF)'}</a>
+    <a class="btn" href={pdf} download="Franco Damico.pdf" hreflang="es"><Icon name="download" /> {es ? u('downloadCvPdf', lang) : 'Download résumé (PDF, in Spanish)'}</a>
   </div>
 </section>
 
