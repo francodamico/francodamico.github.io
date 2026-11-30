@@ -18,7 +18,7 @@ Sitio personal donde presento mi formación, mi experiencia y mis proyectos: los
 - **Modo claro y oscuro**, que respeta la preferencia del sistema operativo.
 - **Estudios de caso** de cada proyecto: problema, solución, funcionamiento, tecnologías y estado.
 - **Demo ejecutable en el navegador**: el gestor de tareas en Python corre con [Pyodide](https://pyodide.org), sin instalar nada.
-- **Currículum en PDF** generado automáticamente a partir del mismo contenido del sitio, en español y en inglés.
+- **Currículum en PDF**: un único CV oficial (`public/Franco-Damico.pdf`), el mismo que uso en LinkedIn.
 - **Accesibilidad**: navegación por teclado, contraste adecuado y respeto por la preferencia de movimiento reducido.
 
 ## Tecnologías
@@ -27,7 +27,6 @@ Sitio personal donde presento mi formación, mi experiencia y mis proyectos: los
 | --- | --- |
 | Sitio | [Astro](https://astro.build) (sitio estático), TypeScript, CSS propio |
 | Tipografía | Fraunces, Inter y JetBrains Mono (autoalojadas) |
-| CV en PDF | Playwright + Chrome, a partir de la página del currículum |
 | Publicación | GitHub Actions → GitHub Pages |
 
 ## Estructura
