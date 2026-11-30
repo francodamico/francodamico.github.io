@@ -18,7 +18,7 @@ export const degree = {
   /** Estado de cada año. Cuando apruebes un año, cambiá su estado a 'completed'. */
   years: [
     { label: { es: 'Primer año', en: 'First year' }, status: 'completed' },
-    { label: { es: 'Segundo año', en: 'Second year' }, status: 'in-progress', note: { es: 'Finalizando', en: 'Finishing' } },
+    { label: { es: 'Segundo año', en: 'Second year' }, status: 'completed' },
     { label: { es: 'Tercer año', en: 'Third year' }, status: 'upcoming', note: { es: 'A cursar en 2027', en: 'Scheduled for 2027' } },
   ] as { label: L; status: Status; note?: L }[],
   /** Cuando tengas el promedio oficial, escribilo entre comillas, por ejemplo '8,50'. */
@@ -66,10 +66,8 @@ export const courses: Course[] = [
   {
     name: { es: 'Help Desk', en: 'Help Desk' },
     institution: 'UTN — Universidad Tecnológica Nacional',
-    status: 'in-progress',
+    status: 'completed',
     date: '2026',
-    /** Cuando termines el curso: status 'completed' y borrá esta línea. */
-    statusLabel: { es: 'Finaliza en diciembre de 2026', en: 'Ends in December 2026' },
     featured: true,
     listTitle: { es: 'Prácticas de mesa de ayuda Nivel 1', en: 'Tier 1 service desk practice' },
     learned: {
@@ -99,7 +97,7 @@ export const courses: Course[] = [
     name: { es: 'Ruta de Desarrollo Web y Fundamentos', en: 'Web Development & Fundamentals path' },
     institution: 'Platzi',
     status: 'completed',
-    date: '2025 – 2026',
+    date: '2019 – 2025',
     listTitle: { es: 'Cursos aprobados', en: 'Courses passed' },
     learned: {
       es: ['Frontend Developer', 'Asincronismo con JavaScript', 'Fundamentos de Bases de Datos', 'Arquitectura de Computadoras', 'Configuración de Entorno de Desarrollo (Windows, Linux y macOS)', 'Excel Avanzado — Análisis de Datos', 'Microsoft Word Avanzado'],
