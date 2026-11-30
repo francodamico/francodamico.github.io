@@ -72,7 +72,7 @@ export const site = {
   whatsapp: 'https://wa.me/5492474409524',
 
   /** Pegá la dirección completa entre las comillas, por ejemplo 'https://www.linkedin.com/in/tu-usuario/'. */
-  linkedin: 'https://www.linkedin.com/in/franco-damico-076834266/' as string,
+  linkedin: 'https://www.linkedin.com/in/franco-damico/' as string,
 
   /** Por ejemplo 'https://github.com/tu-usuario'. */
   github: 'https://github.com/francodamico' as string,
