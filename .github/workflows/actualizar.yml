@@ -1,0 +1,21 @@
+name: Aplicar actualización
+on:
+  push:
+    paths: ['cambios2.tar.xz']
+permissions:
+  contents: write
+jobs:
+  aplicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Aplicar los cambios
+        run: |
+          tar -xJf cambios2.tar.xz
+          git rm -q cambios2.tar.xz
+          git rm -q --ignore-unmatch src/components/ContactBand.astro
+          git config user.name "Franco Damico"
+          git config user.email "103607304+francodamico@users.noreply.github.com"
+          git add -A
+          git commit -m "Textos más claros, contacto renovado y capturas del juego"
+          git push
