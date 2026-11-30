@@ -6,9 +6,11 @@ import { asset, type Lang } from '../i18n';
 import { u } from '../i18n/ui';
 interface Props { media: Media[]; lang: Lang }
 const { media, lang } = Astro.props;
+/** Si todas las imágenes son verticales (capturas de celular), se muestran completas. */
+const phone = media.length > 0 && media.every((m) => m.height > m.width);
 ---
 {media.length > 0 && (
-  <div class="gallery">
+  <div class:list={['gallery', { 'gallery--phone': phone }]}>
     {media.map((m, i) => (
       <figure data-reveal style={`--d:${i % 3}`}>
         {m.type === 'image' ? (
@@ -39,6 +41,9 @@ const { media, lang } = Astro.props;
   .zoom { padding: 0; border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; background: var(--surface-2); cursor: zoom-in; }
   .zoom img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform 0.6s var(--ease-out); }
   .zoom:hover img { transform: scale(1.03); }
+  .gallery--phone { grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); }
+  .gallery--phone .zoom { border-radius: 14px; }
+  .gallery--phone .zoom img { aspect-ratio: auto; height: auto; }
   video { width: 100%; border-radius: var(--radius-sm); border: 1px solid var(--line); background: #000; }
   .lightbox { max-width: min(92vw, 1400px); max-height: 92vh; padding: 0; border: 0; border-radius: var(--radius); background: var(--surface); color: var(--ink); overflow: visible; }
   .lightbox::backdrop { background: rgb(8 14 20 / 0.82); backdrop-filter: blur(4px); }

@@ -1,6 +1,5 @@
 ---
 import PageHead from '../components/PageHead.astro';
-import ContactBand from '../components/ContactBand.astro';
 import type { Lang } from '../i18n';
 import { skillGroups, levelLabel } from '../data/skills';
 
@@ -9,9 +8,9 @@ const { lang } = Astro.props;
 const es = lang === 'es';
 ---
 <PageHead
-  eyebrow={es ? 'Conocimientos técnicos' : 'Technical skills'}
-  title={es ? 'Conocimientos organizados por área' : 'Skills by area'}
-  lead={es ? 'Sin porcentajes inventados: cada área indica si ya la apliqué en trabajos o proyectos, o si la estoy aprendiendo ahora.' : 'No made-up percentages: each area shows whether I have applied it in coursework or projects, or am learning it right now.'}
+  eyebrow={es ? 'Por área' : 'By area'}
+  title={es ? 'Conocimientos' : 'Skills'}
+  lead={es ? 'Cada área reúne conocimientos que apliqué en proyectos y trabajos, y lo que estoy aprendiendo actualmente.' : 'Each area brings together what I have applied in projects and coursework, and what I am currently learning.'}
 >
   <ul class="legend" data-reveal style="--d:3">
     <li><span class="lv applied"></span>{levelLabel.applied[lang]}</li>
@@ -38,7 +37,6 @@ const es = lang === 'es';
   </div>
 </section>
 
-<ContactBand lang={lang} />
 
 <style>
   .legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.5rem; font-size: 0.9rem; color: var(--ink-2); }

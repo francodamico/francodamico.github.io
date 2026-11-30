@@ -1,6 +1,5 @@
 ---
 import PageHead from '../components/PageHead.astro';
-import ContactBand from '../components/ContactBand.astro';
 import Icon from '../components/Icon.astro';
 import { href, type Lang } from '../i18n';
 import { site } from '../data/site';
@@ -9,32 +8,33 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const es = lang === 'es';
 
-// PENDIENTE: revisar que el texto de "Sobre mí" te represente con tus palabras
 const paragraphs = es ? [
-  'Me crié prácticamente dentro de un negocio familiar, y desde 2016 trabajo como encargado de un autoservicio. Ahí aprendí a organizar un equipo, atender a las personas con paciencia y resolver problemas en el momento, que muchas veces no esperan.',
-  'La tecnología siempre me interesó. Hoy estudio Analista de Sistemas en el ISIV y me estoy formando en soporte informático en la UTN. Me gusta entender cómo funcionan las cosas por dentro, encontrar el error y dejarlo bien resuelto.',
-  'En paralelo desarrollo proyectos propios: un videojuego para iPhone y Android y una aplicación web de herramientas para documentos. Me ocupo de cada etapa: la idea, el desarrollo, las pruebas y la corrección de errores.',
+  'Me llamo Franco y vivo en Capitán Sarmiento, Buenos Aires. Estudio Técnico Superior en Análisis de Sistemas en el ISIV —estoy finalizando el segundo año, con un promedio general de 8,40— y curso Help Desk en la Universidad Tecnológica Nacional, donde practico la atención de incidencias de soporte técnico de Nivel 1.',
+  'En la carrera aprendí programación en Python y Visual Basic .NET, bases de datos y lógica de sistemas, y lo apliqué en trabajos prácticos que se pueden ver y probar en este portafolio. Por mi cuenta completé la ruta de Desarrollo Web de Platzi y un curso de WordPress.',
+  'Desde 2016 trabajo como encargado de un autoservicio: coordino un equipo, atiendo clientes todos los días y resuelvo imprevistos en el momento. En paralelo desarrollo proyectos propios, como un videojuego para iPhone y Android y una aplicación web para trabajar con documentos.',
+  'Quiero aportar lo que aprendí a un equipo de IT, empezando por el soporte técnico, y seguir creciendo profesionalmente mientras termino la carrera.',
 ] : [
-  'I practically grew up inside a family business, and since 2016 I have worked as a supervisor at a supermarket. There I learned to organize a team, deal with people patiently and solve problems on the spot, since they often can’t wait.',
-  'Technology has always interested me. I am currently studying to become a Systems Analyst at ISIV and training in IT support at UTN. I like understanding how things work inside, finding the bug and fixing it properly.',
-  'Alongside that, I build my own projects: a game for iPhone and Android and a web app with document tools. I take care of every stage: the idea, the development, the testing and the bug fixing.',
+  'My name is Franco and I live in Capitán Sarmiento, Buenos Aires. I am studying for a Higher Technical Degree in Systems Analysis at ISIV — finishing my second year with an overall GPA of 8.40 — and taking the Help Desk course at the National Technological University (UTN), where I practice handling Tier 1 IT support incidents.',
+  'In my degree I learned programming in Python and Visual Basic .NET, databases and systems logic, and applied them in coursework you can see and try in this portfolio. On my own I completed Platzi’s Web Development path and a WordPress course.',
+  'Since 2016 I have worked as a supervisor at a supermarket: I coordinate a team, serve customers every day and solve problems on the spot. Alongside that, I build my own projects, such as a game for iPhone and Android and a web app for working with documents.',
+  'I want to bring what I have learned to an IT team, starting in technical support, and keep growing professionally while I finish my degree.',
 ];
 
 const values = es ? [
-  { t: 'Aprender por cuenta propia', d: 'Cursos, carrera y proyectos al mismo tiempo que trabajo.' },
-  { t: 'Resolver problemas', d: 'Diagnosticar, probar y verificar antes de dar algo por cerrado.' },
-  { t: 'Atención al detalle', d: 'Prolijidad en lo que se ve y en lo que no se ve.' },
-  { t: 'Transparencia', d: 'Muestro lo que sé hacer hoy, sin exagerar.' },
+  { t: 'Aprendizaje autónomo', d: 'Me formo por mi cuenta, combinando la carrera, cursos y proyectos propios con el trabajo.' },
+  { t: 'Resolución de problemas', d: 'Diagnostico, pruebo y verifico cada solución antes de darla por cerrada.' },
+  { t: 'Atención al detalle', d: 'Cuido la prolijidad en cada entrega, en lo que se ve y en lo que no.' },
+  { t: 'Transparencia', d: 'Comunico con claridad lo que sé, lo que estoy aprendiendo y el estado de cada tarea.' },
 ] : [
-  { t: 'Self-directed learning', d: 'Courses, a degree and personal projects while working full time.' },
-  { t: 'Problem solving', d: 'Diagnose, test and verify before calling something done.' },
-  { t: 'Attention to detail', d: 'Care for what is visible and for what isn’t.' },
-  { t: 'Transparency', d: 'I show what I can do today, without overstating it.' },
+  { t: 'Self-directed learning', d: 'I keep learning on my own, combining my degree, courses and personal projects with work.' },
+  { t: 'Problem solving', d: 'I diagnose, test and verify every fix before calling it done.' },
+  { t: 'Attention to detail', d: 'I care about the quality of every delivery, in what is visible and in what isn’t.' },
+  { t: 'Transparency', d: 'I communicate clearly what I know, what I am learning and the status of each task.' },
 ];
 ---
 <PageHead
   eyebrow={es ? 'Sobre mí' : 'About me'}
-  title={es ? 'Aprender, construir y dejar las cosas bien hechas.' : 'Learning, building and getting things right.'}
+  title={es ? 'Formación, experiencia y lo que quiero aportar.' : 'Education, experience and what I want to bring.'}
 />
 
 <section class="container about">
@@ -48,7 +48,7 @@ const values = es ? [
   <aside class="side">
     <dl class="facts card" data-reveal>
       <div><dt>{es ? 'Ubicación' : 'Location'}</dt><dd>{site.location[lang]}</dd></div>
-      <div><dt>{es ? 'Modalidad' : 'Work mode'}</dt><dd>{site.availability[lang]}</dd></div>
+      <div><dt>{es ? 'Disponibilidad' : 'Availability'}</dt><dd>{site.availableFrom[lang]}</dd></div>
       <div><dt>{es ? 'Idiomas' : 'Languages'}</dt><dd>{site.languagesSpoken[lang].join(' · ')}</dd></div>
     </dl>
   </aside>
@@ -70,7 +70,6 @@ const values = es ? [
   </ol>
 </section>
 
-<ContactBand lang={lang} />
 
 <style>
   .about { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }

@@ -90,12 +90,12 @@ const statusText = (s: string) => s === 'completed' ? (es ? 'Completado' : 'Comp
     <h2>{es ? 'Educación y cursos' : 'Education & courses'}</h2>
     <div class="item">
       <div class="row"><h3>{degree.title[lang]} <span class="kind">— {degree.institution}</span></h3><span class="date">{degree.period}</span></div>
-      <p>{current ? (es ? `Cursando ${current.label.es.toLowerCase()}` : `Currently in ${current.label.en.toLowerCase()}`) : ''}{degree.average && <> · <strong>{es ? 'Promedio general' : 'Overall GPA'}: {es ? degree.average : degree.average.replace(',', '.')}</strong></>}.</p>
+      <p>{current ? (es ? `${current.note?.es ?? 'Cursando'} ${current.label.es.toLowerCase()}` : `${current.note?.en ?? 'In'} ${current.label.en.toLowerCase()}`) : ''}{degree.average && <> · <strong>{es ? 'Promedio general' : 'Overall GPA'}: {es ? degree.average : degree.average.replace(',', '.')}</strong></>}.</p>
       <p class="tech">{es ? 'Formación en' : 'Coursework in'}: {degree.areas[lang].join(', ')}.</p>
     </div>
     {courses.map((c) => (
       <div class="item">
-        <div class="row"><h3>{c.name[lang]} <span class="kind">— {c.institution.replace(/^UTN — /, '')}</span></h3><span class="date">{c.date ? `${c.date} · ` : ''}{c.noCertificate ? (es ? 'Aprobado' : 'Passed') : statusText(c.status)}</span></div>
+        <div class="row"><h3>{c.name[lang]} <span class="kind">— {c.institution.replace(/^UTN — /, '')}</span></h3><span class="date">{c.statusLabel ? c.statusLabel[lang] : <>{c.date ? `${c.date} · ` : ''}{c.noCertificate ? (es ? 'Aprobado' : 'Passed') : statusText(c.status)}</>}</span></div>
         <p>{c.learned[lang].join(' · ')}.</p>
       </div>
     ))}

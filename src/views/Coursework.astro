@@ -1,7 +1,6 @@
 ---
 import PageHead from '../components/PageHead.astro';
 import Icon from '../components/Icon.astro';
-import ContactBand from '../components/ContactBand.astro';
 import PythonDemo from '../components/PythonDemo.astro';
 import { asset, href, type Lang } from '../i18n';
 import { degree, coursework, type Coursework } from '../data/education';
@@ -16,7 +15,6 @@ const next = coursework.length > 1 ? coursework[(idx + 1) % coursework.length] :
 // Solo se muestran las secciones que tienen contenido.
 const blocks = [
   { title: es ? 'El problema' : 'The problem', text: w.problem?.[lang] },
-  { title: es ? 'La solución' : 'The solution', text: w.solution?.[lang] },
   { title: es ? 'Contexto' : 'Context', text: w.context?.[lang] },
 ].filter((b) => b.text);
 let n = 0;
@@ -50,8 +48,13 @@ const num = () => String(++n).padStart(2, '0');
     {blocks.map((b) => (
       <section class="block" data-reveal><p class="mono n">{num()}</p><h2>{b.title}</h2><p>{b.text}</p></section>
     ))}
-    {w.features && (
-      <section class="block" data-reveal><p class="mono n">{num()}</p><h2>{es ? 'Funcionalidades' : 'Features'}</h2><ul class="list-check list-cols">{w.features[lang].map((f) => <li>{f}</li>)}</ul></section>
+    {(w.solution || w.features) && (
+      <section class="block" data-reveal>
+        <p class="mono n">{num()}</p>
+        <h2>{es ? 'Cómo funciona' : 'How it works'}</h2>
+        {w.solution && <p>{w.solution[lang]}</p>}
+        {w.features && <ul class="list-check list-cols">{w.features[lang].map((f) => <li>{f}</li>)}</ul>}
+      </section>
     )}
     {w.snippet && (
       <section class="block" data-reveal>
@@ -60,9 +63,6 @@ const num = () => String(++n).padStart(2, '0');
         <pre class="code" tabindex="0"><code data-lang={w.snippet.lang}>{w.snippet.code}</code></pre>
       </section>
     )}
-    {w.tests && (
-      <section class="block" data-reveal><p class="mono n">{num()}</p><h2>{es ? 'Pruebas para comprobarlo' : 'Tests to verify it'}</h2><ol class="steps">{w.tests[lang].map((r) => <li>{r}</li>)}</ol></section>
-    )}
     {w.images && w.images.length > 0 && (
       <section class="block">
         <p class="mono n">{num()}</p>
@@ -70,8 +70,15 @@ const num = () => String(++n).padStart(2, '0');
         <div class="shots">{w.images.map((im) => <img src={asset(im.src)} alt={im.alt[lang]} width={im.width} height={im.height} loading="lazy" decoding="async" />)}</div>
       </section>
     )}
-    {w.run && (
-      <section class="block" data-reveal><p class="mono n">{num()}</p><h2>{es ? 'Cómo ejecutarlo' : 'How to run it'}</h2><ol class="steps">{w.run[lang].map((r) => <li>{r}</li>)}</ol></section>
+    {(w.tests || w.run) && (
+      <section class="block" data-reveal>
+        <p class="mono n">{num()}</p>
+        <h2>{es ? 'Pruebas y ejecución' : 'Testing and running it'}</h2>
+        <div class="twocol">
+          {w.run && <div><h3 class="sub">{es ? 'Cómo ejecutarlo' : 'How to run it'}</h3><ol class="steps">{w.run[lang].map((r) => <li>{r}</li>)}</ol></div>}
+          {w.tests && <div><h3 class="sub">{es ? 'Pruebas para comprobarlo' : 'Tests to verify it'}</h3><ol class="steps">{w.tests[lang].map((r) => <li>{r}</li>)}</ol></div>}
+        </div>
+      </section>
     )}
   </div>
   <aside class="card side" data-reveal>
@@ -96,9 +103,11 @@ const num = () => String(++n).padStart(2, '0');
   </nav>
 )}
 
-<ContactBand lang={lang} />
 
 <style>
+  .block p + .list-check { margin-top: 1.1rem; }
+  .twocol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem 2.5rem; }
+  .sub { font-size: 1.1rem; margin-bottom: 0.75rem; }
   .head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: 1.75rem; }
   .demo { margin-bottom: clamp(3rem, 6vw, 4.5rem); scroll-margin-top: calc(var(--header-h) + 1rem); }
   .demo-head { margin-bottom: 1.25rem; }

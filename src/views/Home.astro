@@ -2,7 +2,6 @@
 import Monogram from '../components/Monogram.astro';
 import Icon from '../components/Icon.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import ContactBand from '../components/ContactBand.astro';
 import StatusBadge from '../components/StatusBadge.astro';
 import { href, type Lang } from '../i18n';
 import { u } from '../i18n/ui';
@@ -32,7 +31,7 @@ const competencies = [
     <p class="eyebrow" data-reveal>{site.role[lang]}</p>
     <h1 data-reveal style="--d:1">{site.name}</h1>
     <p class="focus" data-reveal style="--d:2">
-      {site.focus[lang].map((f, i) => (<>{i > 0 && <span class="sep" aria-hidden="true">·</span>}<span>{f}</span></>))}
+      {site.focus[lang].map((f) => <span class="fi">{f}</span>)}
     </p>
     <p class="lead" data-reveal style="--d:3">{site.summary[lang]}</p>
     <div class="cta" data-reveal style="--d:4">
@@ -51,11 +50,11 @@ const competencies = [
     <dl class="facts">
       <div>
         <dt>{u('education', lang)}</dt>
-        <dd>{degree.short[lang]} · {degree.institution}<br /><span class="muted">{currentYear ? (es ? `Cursando ${currentYear.label.es.toLowerCase()}` : `Currently in ${currentYear.label.en.toLowerCase()}`) : degree.period}{degree.average && (es ? ` · Promedio ${degree.average}` : ` · GPA ${degree.average.replace(',', '.')}`)}</span></dd>
+        <dd>{degree.short[lang]} · {degree.institution}<br /><span class="muted">{currentYear ? (es ? `${currentYear.note?.es ?? 'Cursando'} ${currentYear.label.es.toLowerCase()}` : `${currentYear.note?.en ?? 'In'} ${currentYear.label.en.toLowerCase()}`) : degree.period}{degree.average && (es ? ` · Promedio ${degree.average}` : ` · GPA ${degree.average.replace(',', '.')}`)}</span></dd>
       </div>
       <div>
         <dt>{es ? 'Curso' : 'Course'}</dt>
-        <dd>{helpDesk.name[lang]} · UTN <StatusBadge status={helpDesk.status} lang={lang} /><br /><span class="muted">{es ? 'Prácticas de mesa de ayuda Nivel 1' : 'Tier 1 service desk practice'}</span></dd>
+        <dd>{helpDesk.name[lang]} · UTN <StatusBadge status={helpDesk.status} lang={lang} /><br /><span class="muted">{es ? 'Soporte técnico Nivel 1' : 'Tier 1 IT support'}{helpDesk.statusLabel && ` · ${helpDesk.statusLabel[lang].charAt(0).toLowerCase()}${helpDesk.statusLabel[lang].slice(1)}`}</span></dd>
       </div>
       <div>
         <dt>{u('experience', lang)}</dt>
@@ -95,8 +94,8 @@ const competencies = [
 <section class="section container" aria-labelledby="proj-title">
   <div class="section-head">
     <div>
-      <p class="eyebrow">{es ? 'Proyectos destacados' : 'Featured projects'}</p>
-      <h2 id="proj-title">{es ? 'Construido de punta a punta' : 'Built end to end'}</h2>
+      <p class="eyebrow">{u('projects', lang)}</p>
+      <h2 id="proj-title">{es ? 'Proyectos en desarrollo' : 'Projects in progress'}</h2>
     </div>
     <a class="link-arrow" href={href('projects', lang)}>{u('projects', lang)} <Icon name="arrow" /></a>
   </div>
@@ -140,7 +139,6 @@ const competencies = [
   </div>
 </section>
 
-<ContactBand lang={lang} />
 
 <style>
   .hero {
@@ -152,8 +150,9 @@ const competencies = [
   }
   .intro :global(.hero-mark) { margin-bottom: 1.75rem; }
   h1 { font-size: clamp(3rem, 8.5vw, 6rem); font-weight: 400; letter-spacing: -0.035em; line-height: 0.98; margin-top: 1rem; font-variation-settings: 'SOFT' 50, 'opsz' 144; }
-  .focus { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.35rem 0.7rem; font-size: clamp(1rem, 1.5vw, 1.12rem); font-weight: 500; color: var(--ink); }
-  .sep { color: var(--accent); }
+  .focus { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; font-size: clamp(1rem, 1.4vw, 1.08rem); font-weight: 500; color: var(--ink); }
+  .fi { display: inline-flex; align-items: center; gap: 0.55rem; white-space: nowrap; }
+  .fi::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
   .lead { margin-top: 1.25rem; }
   .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
   .links { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin-top: 1.5rem; font-size: 0.93rem; }
@@ -195,7 +194,6 @@ const competencies = [
     .hero { grid-template-columns: 1fr; }
   }
   @media (max-width: 560px) {
-    .focus { flex-direction: column; gap: 0.15rem; }
-    .sep { display: none; }
+    .focus { flex-direction: column; gap: 0.2rem; }
   }
 </style>

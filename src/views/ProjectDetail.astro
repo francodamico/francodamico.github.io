@@ -3,7 +3,6 @@ import PageHead from '../components/PageHead.astro';
 import Stage from '../components/Stage.astro';
 import Gallery from '../components/Gallery.astro';
 import Icon from '../components/Icon.astro';
-import ContactBand from '../components/ContactBand.astro';
 import { href, type Lang } from '../i18n';
 import { u } from '../i18n/ui';
 import { projects, type Project } from '../data/projects';
@@ -14,10 +13,7 @@ const es = lang === 'es';
 const idx = projects.findIndex((x) => x.slug === p.slug);
 const next = projects[(idx + 1) % projects.length];
 
-const sections = [
-  { n: '01', title: es ? 'La idea' : 'The idea', body: p.origin[lang] },
-  { n: '02', title: es ? 'La solución' : 'The solution', body: p.solution[lang] },
-];
+const shotsN = p.media.length > 0;
 ---
 <PageHead
   eyebrow={`${p.number} · ${p.category[lang]}`}
@@ -27,49 +23,37 @@ const sections = [
 >
   <div class="head-meta" data-reveal style="--d:3">
     <span class="badge badge--progress">{p.status[lang]}</span>
-    {p.studio && <span class="mono muted">{p.studio}</span>}
     {p.link && <a class="btn btn--small" href={p.link.url} target="_blank" rel="noopener">{p.link.label[lang]} <Icon name="external" /></a>}
   </div>
 </PageHead>
 
 <div class="container case">
   <div class="main">
-    {sections.map((s) => (
-      <section class="block" data-reveal>
-        <p class="mono n">{s.n}</p>
-        <h2>{s.title}</h2>
-        <p class="body">{s.body}</p>
-      </section>
-    ))}
-
     <section class="block" data-reveal>
-      <p class="mono n">03</p>
-      <h2>{es ? 'Cómo funciona' : 'How it works'}</h2>
-      <ul class="list-check">{p.howItWorks[lang].map((h) => <li>{h}</li>)}</ul>
+      <p class="mono n">01</p>
+      <h2>{es ? 'La idea' : 'The idea'}</h2>
+      <p class="body">{p.origin[lang]}</p>
     </section>
 
     <section class="block" data-reveal>
-      <p class="mono n">04</p>
-      <h2>{es ? 'Características implementadas' : 'Implemented features'}</h2>
+      <p class="mono n">02</p>
+      <h2>{es ? 'Cómo funciona' : 'How it works'}</h2>
+      <p class="body">{p.solution[lang]}</p>
+      <ul class="list-check">{p.howItWorks[lang].map((h) => <li>{h}</li>)}</ul>
+      <h3 class="sub">{es ? 'Características' : 'Features'}</h3>
       <ul class="list-check list-cols">{p.features[lang].map((f) => <li>{f}</li>)}</ul>
     </section>
 
-    {p.media.length > 0 && (
+    {shotsN && (
       <section class="block">
-        <p class="mono n">05</p>
-        <h2>{u('gallery', lang)}</h2>
+        <p class="mono n">03</p>
+        <h2>{es ? 'Capturas' : 'Screenshots'}</h2>
         <Gallery media={p.media} lang={lang} />
       </section>
     )}
 
     <section class="block" data-reveal>
-      <p class="mono n">{p.media.length > 0 ? '06' : '05'}</p>
-      <h2>{es ? 'Mi participación' : 'My role'}</h2>
-      <ol class="role">{p.role[lang].map((r, i) => <li><span class="mono">{String(i + 1).padStart(2, '0')}</span>{r}</li>)}</ol>
-    </section>
-
-    <section class="block" data-reveal>
-      <p class="mono n">{p.media.length > 0 ? '07' : '06'}</p>
+      <p class="mono n">{shotsN ? '04' : '03'}</p>
       <h2>{es ? 'Resultados y estado' : 'Results and status'}</h2>
       <ul class="list-check">{p.results[lang].map((r) => <li>{r}</li>)}</ul>
       <div class="stage-wrap"><Stage stage={p.stage} lang={lang} /></div>
@@ -99,7 +83,6 @@ const sections = [
   </nav>
 )}
 
-<ContactBand lang={lang} />
 
 <style>
   .head-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.75rem; }
@@ -109,9 +92,8 @@ const sections = [
   .n { color: var(--accent); }
   .block h2 { font-size: clamp(1.45rem, 2.4vw, 1.85rem); }
   .body { font-size: 1.08rem; color: var(--ink-2); max-width: 65ch; }
-  .role { list-style: none; display: grid; gap: 0.6rem; }
-  .role li { display: flex; gap: 1rem; color: var(--ink-2); }
-  .role .mono { color: var(--muted); padding-top: 0.15rem; }
+  .block .body + .list-check { margin-top: 1.1rem; }
+  .sub { font-size: 1.15rem; margin-top: 1.6rem; margin-bottom: 0.8rem; }
   .stage-wrap { margin-top: 1rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
   .side { position: sticky; top: calc(var(--header-h) + 1.5rem); }
   .sheet { display: grid; gap: 1rem; }

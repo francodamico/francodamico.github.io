@@ -1,6 +1,5 @@
 ---
 import PageHead from '../components/PageHead.astro';
-import ContactBand from '../components/ContactBand.astro';
 import { type Lang } from '../i18n';
 import { u } from '../i18n/ui';
 import { jobs } from '../data/experience';
@@ -44,7 +43,6 @@ const es = lang === 'es';
   </ol>
 </section>
 
-<ContactBand lang={lang} />
 
 <style>
   .timeline { list-style: none; display: grid; gap: 2rem; }

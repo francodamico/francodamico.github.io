@@ -1,7 +1,6 @@
 ---
 import PageHead from '../components/PageHead.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import ContactBand from '../components/ContactBand.astro';
 import Icon from '../components/Icon.astro';
 import CourseworkCard from '../components/CourseworkCard.astro';
 import { href, type Lang } from '../i18n';
@@ -13,9 +12,9 @@ const { lang } = Astro.props;
 const es = lang === 'es';
 ---
 <PageHead
-  eyebrow={es ? 'Proyectos y desarrollos propios' : 'Personal projects'}
-  title={es ? 'Pocos proyectos, bien demostrados' : 'Few projects, properly shown'}
-  lead={es ? 'Cada proyecto tiene su estudio de caso: qué lo originó, qué se construyó, cómo funciona, con qué tecnologías y en qué estado está hoy.' : 'Each project has its own case study: what started it, what was built, how it works, which technologies it uses and where it stands today.'}
+  eyebrow={es ? 'Desarrollos propios' : 'Personal work'}
+  title={es ? 'Proyectos' : 'Projects'}
+  lead={es ? 'Estos son algunos de los proyectos que estoy desarrollando actualmente.' : 'These are some of the projects I am currently developing.'}
 />
 
 <section class="container">
@@ -40,7 +39,6 @@ const es = lang === 'es';
   </section>
 )}
 
-<ContactBand lang={lang} />
 
 <style>
 </style>

@@ -18,7 +18,7 @@ export const degree = {
   /** Estado de cada año. Cuando apruebes un año, cambiá su estado a 'completed'. */
   years: [
     { label: { es: 'Primer año', en: 'First year' }, status: 'completed' },
-    { label: { es: 'Segundo año', en: 'Second year' }, status: 'in-progress', note: { es: 'Cursando', en: 'In progress' } },
+    { label: { es: 'Segundo año', en: 'Second year' }, status: 'in-progress', note: { es: 'Finalizando', en: 'Finishing' } },
     { label: { es: 'Tercer año', en: 'Third year' }, status: 'upcoming', note: { es: 'A cursar en 2027', en: 'Scheduled for 2027' } },
   ] as { label: L; status: Status; note?: L }[],
   /** Cuando tengas el promedio oficial, escribilo entre comillas, por ejemplo '8,50'. */
@@ -47,6 +47,8 @@ export type Course = {
   institution: string;
   status: Status;
   date?: string;
+  /** Texto del estado, por ejemplo 'Finaliza en diciembre de 2026'. Si falta, se usa el estado. */
+  statusLabel?: L;
   /** Lo que aprendiste (o, en un grupo de cursos, la lista de cursos). */
   learned: LL;
   /** Título de la lista `learned` (por defecto: "Contenidos"). */
@@ -66,6 +68,8 @@ export const courses: Course[] = [
     institution: 'UTN — Universidad Tecnológica Nacional',
     status: 'in-progress',
     date: '2026',
+    /** Cuando termines el curso: status 'completed' y borrá esta línea. */
+    statusLabel: { es: 'Finaliza en diciembre de 2026', en: 'Ends in December 2026' },
     featured: true,
     listTitle: { es: 'Prácticas de mesa de ayuda Nivel 1', en: 'Tier 1 service desk practice' },
     learned: {

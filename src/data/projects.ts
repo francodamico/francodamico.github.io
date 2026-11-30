@@ -54,14 +54,13 @@ export const projects: Project[] = [
     category: { es: 'Videojuego para iPhone y Android', en: 'iPhone & Android game' },
     status: { es: 'En preparación para la App Store', en: 'Preparing for App Store release' },
     stage: 3,
-    studio: 'DATEG STUDIOS',
     tagline: {
       es: 'Un arcade vertical de un solo toque: escalar una torre mítica que nadie conquistó, esquivando trampas entre dos paredes.',
       en: 'A one-tap vertical arcade game: climb a mythical tower no one has ever conquered, dodging traps between two walls.',
     },
     origin: {
-      es: 'La idea fue crear un juego para celular que se entienda en segundos y se juegue con una sola mano: un toque cambia de pared y la dificultad crece de a poco, sin volverse imposible. Empezó como un prototipo y fue creciendo hasta convertirse en el primer juego de mi estudio, DATEG STUDIOS.',
-      en: 'The goal was a mobile game you understand in seconds and play with one hand: one tap switches walls and difficulty ramps up gradually without becoming impossible. It started as a prototype and grew into the first game of my studio, DATEG STUDIOS.',
+      es: 'La idea fue crear un juego para celular simple de entender y de jugar: con un toque en la pantalla el personaje cambia de pared, y la dificultad crece de a poco sin volverse imposible. Empezó como un prototipo y fue creciendo hasta convertirse en mi primer videojuego.',
+      en: 'The idea was a mobile game that is simple to understand and to play: one tap on the screen switches walls, and difficulty ramps up gradually without becoming impossible. It started as a prototype and grew into my first video game.',
     },
     solution: {
       es: 'Un juego completo con campaña por niveles, modo infinito, campeones desbloqueables, economía interna, cuentas de usuario y guardado en la nube, empaquetado como aplicación nativa para iPhone y Android.',
@@ -73,14 +72,14 @@ export const projects: Project[] = [
         'Firebase resuelve las cuentas de usuario (Authentication) y el guardado del progreso en la nube (Firestore), con reglas de seguridad.',
         'Hay dos proyectos de Firebase separados —desarrollo y producción— para probar sin poner en riesgo los datos reales.',
         'La versión de iPhone se compila en la nube con Codemagic, a partir de un repositorio privado.',
-        'El arte en pixel art se produce con PixelLab y la presentación del estudio, con Blender.',
+        'El arte en pixel art se produce con PixelLab y la animación de presentación, con Blender.',
       ],
       en: [
         'The game is built with web technologies (HTML5, JavaScript and Canvas 2D) and packaged as a native app with Capacitor.',
         'Firebase handles user accounts (Authentication) and cloud saves (Firestore), protected by security rules.',
         'Two separate Firebase projects — development and production — allow testing without risking real data.',
         'The iPhone build is compiled in the cloud with Codemagic from a private repository.',
-        'Pixel art is produced with PixelLab and the studio intro with Blender.',
+        'Pixel art is produced with PixelLab and the intro animation with Blender.',
       ],
     },
     features: {
@@ -99,10 +98,16 @@ export const projects: Project[] = [
     facts: [
       { label: { es: 'Plataformas', en: 'Platforms' }, value: { es: 'iPhone (primero) y Android', en: 'iPhone (first) and Android' } },
       { label: { es: 'Género', en: 'Genre' }, value: { es: 'Arcade vertical de un toque', en: 'One-tap vertical arcade' } },
-      { label: { es: 'Estudio', en: 'Studio' }, value: { es: 'DATEG STUDIOS', en: 'DATEG STUDIOS' } },
       { label: { es: 'Idiomas', en: 'Languages' }, value: { es: 'Español, inglés y portugués', en: 'Spanish, English and Portuguese' } },
     ],
-    media: [], // PENDIENTE: capturas y un video corto cuando el juego esté listo para mostrarse
+    media: [
+      { type: 'image', src: 'proyectos/tower-of-the-last-rune/titulo.webp', alt: { es: 'Pantalla de título', en: 'Title screen' }, width: 600, height: 1298 },
+      { type: 'image', src: 'proyectos/tower-of-the-last-rune/menu.webp', alt: { es: 'Menú principal con el campeón elegido', en: 'Main menu with the selected champion' }, width: 600, height: 1298 },
+      { type: 'image', src: 'proyectos/tower-of-the-last-rune/niveles.webp', alt: { es: 'Mapa de niveles del primer mundo', en: 'Level map of the first world' }, width: 600, height: 1298 },
+      { type: 'image', src: 'proyectos/tower-of-the-last-rune/partida.webp', alt: { es: 'Inicio de una partida', en: 'Start of a run' }, width: 600, height: 1298 },
+      { type: 'image', src: 'proyectos/tower-of-the-last-rune/tienda.webp', alt: { es: 'Tienda de campeones', en: 'Champion shop' }, width: 600, height: 1298 },
+      { type: 'image', src: 'proyectos/tower-of-the-last-rune/inventario.webp', alt: { es: 'Inventario de campeones y aspectos', en: 'Champion and skin inventory' }, width: 600, height: 1298 },
+    ],
     // link: { label: { es: 'Descargar en la App Store', en: 'Download on the App Store' }, url: 'https://apps.apple.com/...' },
     privacy: {
       es: 'Proyecto comercial: el código fuente es privado y no existe una versión jugable en la web. Se podrá descargar desde las tiendas oficiales.',
@@ -115,18 +120,18 @@ export const projects: Project[] = [
     number: '02',
     category: { es: 'Aplicación web de productividad', en: 'Productivity web app' },
     status: { es: 'En desarrollo', en: 'In development' },
-    stage: 2,
+    stage: 1,
     tagline: {
-      es: 'Herramientas para trabajar con PDF y documentos desde el navegador, pensadas para quien no puede pagar una suscripción.',
-      en: 'Tools to work with PDFs and documents from the browser, built for people who can’t pay for a subscription.',
+      es: 'Herramientas para convertir y trabajar con documentos PDF, Word y Excel de forma simple, desde el navegador.',
+      en: 'Tools to convert and work with PDF, Word and Excel documents simply, right from the browser.',
     },
     origin: {
       es: 'Muchas personas necesitan unir, convertir o procesar documentos para la escuela o el trabajo, y las herramientas más conocidas limitan mucho su versión gratuita. Filevo busca ofrecer más funciones gratis, sostenidas con publicidad discreta.',
       en: 'Many people need to merge, convert or process documents for school or work, and the best-known tools heavily limit their free tier. Filevo aims to offer more for free, supported by unobtrusive advertising.',
     },
     solution: {
-      es: 'Una aplicación web con un conjunto de herramientas para PDF y documentos. Las tareas livianas se procesan directamente en el navegador del usuario, sin subir archivos; las conversiones pesadas se resuelven en un servidor.',
-      en: 'A web app with a set of PDF and document tools. Lightweight tasks run directly in the user’s browser, without uploading files; heavy conversions are handled on a server.',
+      es: 'Una aplicación web que reúne herramientas para documentos PDF, Word y Excel. Las tareas livianas se procesan directamente en el navegador del usuario, sin subir archivos; las conversiones pesadas se resuelven en un servidor.',
+      en: 'A web app that brings together tools for PDF, Word and Excel documents. Lightweight tasks run directly in the user’s browser, without uploading files; heavy conversions are handled on a server.',
     },
     howItWorks: {
       es: [
@@ -143,8 +148,8 @@ export const projects: Project[] = [
       ],
     },
     features: {
-      es: ['Conjunto de herramientas para PDF y documentos en una misma aplicación', 'Procesamiento local en el navegador para las tareas livianas', 'Reconocimiento de texto en imágenes (OCR)', 'Interfaz preparada para varios idiomas'],
-      en: ['A set of PDF and document tools in a single app', 'Local, in-browser processing for lightweight tasks', 'Text recognition in images (OCR)', 'Interface ready for multiple languages'],
+      es: ['Herramientas para PDF, Word y Excel en una misma aplicación', 'Procesamiento local en el navegador para las tareas livianas', 'Reconocimiento de texto en imágenes (OCR)', 'Interfaz preparada para varios idiomas'],
+      en: ['PDF, Word and Excel tools in a single app', 'Local, in-browser processing for lightweight tasks', 'Text recognition in images (OCR)', 'Interface ready for multiple languages'],
     },
     tech: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'pdf-lib', 'PDF.js', 'Tesseract.js', 'LibreOffice', 'Ghostscript'],
     role: {
@@ -152,12 +157,12 @@ export const projects: Project[] = [
       en: ['Product idea and definition', 'Tool planning and scope', 'Development supported by AI tools', 'Functional testing and bug detection'],
     },
     results: {
-      es: ['Versión 1 en desarrollo avanzado, ejecutándose en entorno local', 'Pendiente: pruebas integrales (QA) y publicación'],
-      en: ['Version 1 in advanced development, running locally', 'Pending: full QA and public deployment'],
+      es: ['Proyecto en desarrollo'],
+      en: ['Project in development'],
     },
     facts: [
       { label: { es: 'Plataforma', en: 'Platform' }, value: { es: 'Web', en: 'Web' } },
-      { label: { es: 'Tipo', en: 'Type' }, value: { es: 'Herramientas para PDF y documentos', en: 'PDF and document tools' } },
+      { label: { es: 'Tipo', en: 'Type' }, value: { es: 'Herramientas para PDF, Word y Excel', en: 'PDF, Word and Excel tools' } },
       { label: { es: 'Modelo', en: 'Model' }, value: { es: 'Gratuito con publicidad', en: 'Free, ad-supported' } },
     ],
     media: [],

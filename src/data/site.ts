@@ -17,13 +17,13 @@ export const site = {
   } satisfies L,
 
   focus: {
-    es: ['Soporte informático', 'Desarrollo de software', 'Testing y calidad'],
-    en: ['IT support', 'Software development', 'Testing & quality'],
+    es: ['Soporte informático', 'Desarrollo de software', 'Análisis de sistemas'],
+    en: ['IT support', 'Software development', 'Systems analysis'],
   } satisfies LL,
 
   summary: {
-    es: 'Estudiante de 2.º año de Técnico Superior en Análisis de Sistemas, con formación en programación, bases de datos y soporte técnico. Desarrollo proyectos propios desde cero —un videojuego para iPhone y Android, una aplicación web y sistemas de gestión— con foco en que las cosas funcionen bien: pruebo, encuentro errores y los dejo resueltos.',
-    en: '2nd-year Systems Analysis student with training in programming, databases and IT support. I build my own projects from scratch — a game for iPhone and Android, a web app and management systems — with a focus on getting things right: I test, find bugs and fix them properly.',
+    es: 'Estudiante de 2.º año de Técnico Superior en Análisis de Sistemas, con formación en programación, bases de datos y lógica de sistemas. Además, curso Help Desk —soporte técnico de Nivel 1— en la Universidad Tecnológica Nacional.',
+    en: '2nd-year Systems Analysis student, trained in programming, databases and systems logic. I am also taking the Help Desk course — Tier 1 IT support — at the National Technological University (UTN).',
   } satisfies L,
 
   location: {
@@ -33,12 +33,25 @@ export const site = {
 
   /** Perfil del currículum (web, PDF y Word): presenta, no pide. */
   cvProfile: {
-    es: 'Estudiante de 2.º año de Técnico Superior en Análisis de Sistemas (ISIV), con promedio general de 8,40, y del curso de Help Desk de la UTN. Formación en programación (Python y Visual Basic .NET), bases de datos y soporte técnico de Nivel 1. Desarrollo proyectos propios de principio a fin —un videojuego para iPhone y Android y una aplicación web— con foco en probar, encontrar errores y dejarlos resueltos. Más de 8 años como encargado de comercio, coordinando un equipo y atendiendo clientes a diario.',
-    en: '2nd-year Higher Technical Degree in Systems Analysis student (ISIV), with an overall GPA of 8.40, currently taking the UTN Help Desk course. Trained in programming (Python and Visual Basic .NET), databases and Tier 1 IT support. I build my own projects end to end — a game for iPhone and Android and a web app — with a focus on testing, finding bugs and fixing them. Over 8 years as a store supervisor, leading a team and serving customers every day.',
+    es: 'Estudiante de Técnico Superior en Análisis de Sistemas (ISIV), finalizando el 2.º año con un promedio general de 8,40, y del curso de Help Desk de la UTN. Formación en programación (Python y Visual Basic .NET), bases de datos y soporte técnico de Nivel 1. Desarrollo proyectos propios de principio a fin —un videojuego para iPhone y Android y una aplicación web— con foco en probar, encontrar errores y dejarlos resueltos. Más de 8 años como encargado de comercio, coordinando un equipo y atendiendo clientes a diario.',
+    en: 'Higher Technical Degree in Systems Analysis student (ISIV), finishing my 2nd year with an overall GPA of 8.40, and taking the UTN Help Desk course. Trained in programming (Python and Visual Basic .NET), databases and Tier 1 IT support. I build my own projects end to end — a game for iPhone and Android and a web app — with a focus on testing, finding bugs and fixing them. Over 8 years as a store supervisor, leading a team and serving customers every day.',
   } satisfies L,
+  /** Disponibilidad horaria (Inicio). */
   availability: {
-    es: 'Disponible para trabajo remoto, jornada completa',
-    en: 'Available for full-time remote work',
+    es: 'Jornada completa',
+    en: 'Full-time',
+  } satisfies L,
+
+  /** Disponibilidad para empezar (Sobre mí y Contacto). */
+  availableFrom: {
+    es: 'Inmediata',
+    en: 'Immediate',
+  } satisfies L,
+
+  /** Frase de Contacto. */
+  interest: {
+    es: 'Me interesa aplicar y seguir desarrollando mis conocimientos en el área de IT.',
+    en: 'I want to apply and keep growing my knowledge in the IT field.',
   } satisfies L,
 
   /** Puestos que busca. Se muestran en Inicio y en Contacto. */
@@ -48,14 +61,15 @@ export const site = {
   } satisfies LL,
 
   languagesSpoken: {
-    es: ['Español: nativo', 'Inglés: básico (lectura de documentación técnica)'],
-    en: ['Spanish: native', 'English: basic (reading technical documentation)'],
+    es: ['Español: nativo', 'Inglés: básico'],
+    en: ['Spanish: native', 'English: basic'],
   } satisfies LL,
 
   email: 'fabiandamico1999@gmail.com',
 
-  /** Solo aparece en el CV en PDF, no en las páginas del sitio. */
+  /** Aparece en el CV y en Contacto (WhatsApp). */
   phone: '+54 9 2474 40-9524',
+  whatsapp: 'https://wa.me/5492474409524',
 
   /** Pegá la dirección completa entre las comillas, por ejemplo 'https://www.linkedin.com/in/tu-usuario/'. */
   linkedin: 'https://www.linkedin.com/in/franco-damico-076834266/' as string,

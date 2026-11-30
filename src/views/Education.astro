@@ -2,7 +2,6 @@
 import PageHead from '../components/PageHead.astro';
 import StatusBadge from '../components/StatusBadge.astro';
 import Icon from '../components/Icon.astro';
-import ContactBand from '../components/ContactBand.astro';
 import CourseworkCard from '../components/CourseworkCard.astro';
 import { asset, type Lang } from '../i18n';
 import { u } from '../i18n/ui';
@@ -14,13 +13,13 @@ const es = lang === 'es';
 const current = degree.years.find((y) => y.status === 'in-progress');
 const done = degree.years.filter((y) => y.status === 'completed').length;
 const progress = current
-  ? (es ? `Cursando ${current.label.es.toLowerCase()}` : `Currently in ${current.label.en.toLowerCase()}`)
+  ? (es ? `${current.note?.es ?? 'Cursando'} ${current.label.es.toLowerCase()}` : `${current.note?.en ?? 'In'} ${current.label.en.toLowerCase()}`)
   : (es ? `${done} de ${degree.years.length} años aprobados` : `${done} of ${degree.years.length} years completed`);
 ---
 <PageHead
   eyebrow={es ? 'Formación' : 'Education'}
   title={es ? 'Formación académica y cursos' : 'Education and courses'}
-  lead={es ? 'Una carrera en curso, una formación específica en soporte y cursos complementarios. Cada estado indica el avance real.' : 'A degree in progress, specific training in IT support and complementary courses. Each status shows actual progress.'}
+  lead={es ? 'Carrera universitaria, formación en soporte técnico y cursos complementarios.' : 'Degree studies, IT support training and complementary courses.'}
 />
 
 <section class="container" aria-labelledby="degree-title">
@@ -78,7 +77,7 @@ const progress = current
             <p class="mono muted">{c.institution}{c.date && ` · ${c.date}`}</p>
             <h3>{c.name[lang]}</h3>
           </div>
-          <StatusBadge status={c.status} lang={lang} label={c.noCertificate ? u('noCertificate', lang) : undefined} />
+          <StatusBadge status={c.status} lang={lang} label={c.noCertificate ? u('noCertificate', lang) : c.statusLabel?.[lang]} />
         </header>
         {c.listTitle && <p class="list-title mono">{c.listTitle[lang]}</p>}
         <ul class="list-check">{c.learned[lang].map((l) => <li>{l}</li>)}</ul>
@@ -105,7 +104,6 @@ const progress = current
   </div>
 </section>
 
-<ContactBand lang={lang} />
 
 <style>
   .degree { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); padding: clamp(1.5rem, 4vw, 2.75rem); }
