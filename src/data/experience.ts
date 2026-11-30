@@ -25,9 +25,10 @@ export const jobs: Job[] = [
     company: 'Autoservicio 5 Hermanos',
     place: 'Capitán Sarmiento, Buenos Aires',
     start: '2016',
+    end: '2026',
     summary: {
-      es: 'A cargo de la operación diaria de un supermercado de cercanía y de la coordinación de un equipo de alrededor de seis personas.',
-      en: 'In charge of the daily operation of a neighborhood supermarket and of coordinating a team of about six people.',
+      es: 'Estuve a cargo de la operación diaria de un supermercado de cercanía y de la coordinación de un equipo de alrededor de seis personas.',
+      en: 'I was in charge of the daily operation of a neighborhood supermarket and of coordinating a team of about six people.',
     },
     responsibilities: {
       es: [
