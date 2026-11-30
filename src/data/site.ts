@@ -17,13 +17,13 @@ export const site = {
   } satisfies L,
 
   focus: {
-    es: ['Soporte informático', 'Desarrollo de software', 'Inteligencia artificial aplicada'],
-    en: ['IT support', 'Software development', 'Applied artificial intelligence'],
+    es: ['Soporte informático', 'Desarrollo de software', 'Testing y calidad'],
+    en: ['IT support', 'Software development', 'Testing & quality'],
   } satisfies LL,
 
   summary: {
-    es: 'Estudiante de 2.º año de Técnico Superior en Análisis de Sistemas, con formación en programación, bases de datos y soporte técnico. Desarrollo proyectos propios desde cero —un videojuego para iPhone y Android, una aplicación web y sistemas de gestión— y uso herramientas de inteligencia artificial (Claude, ChatGPT, Gemini) para desarrollar, depurar y resolver problemas con criterio propio.',
-    en: '2nd-year Systems Analysis student with training in programming, databases and IT support. I build my own projects from scratch — a game for iPhone and Android, a web app and management systems — and use AI tools (Claude, ChatGPT, Gemini) to build, debug and solve problems with my own judgment.',
+    es: 'Estudiante de 2.º año de Técnico Superior en Análisis de Sistemas, con formación en programación, bases de datos y soporte técnico. Desarrollo proyectos propios desde cero —un videojuego para iPhone y Android, una aplicación web y sistemas de gestión— con foco en que las cosas funcionen bien: pruebo, encuentro errores y los dejo resueltos.',
+    en: '2nd-year Systems Analysis student with training in programming, databases and IT support. I build my own projects from scratch — a game for iPhone and Android, a web app and management systems — with a focus on getting things right: I test, find bugs and fix them properly.',
   } satisfies L,
 
   location: {
@@ -31,6 +31,11 @@ export const site = {
     en: 'Capitán Sarmiento, Buenos Aires, Argentina',
   } satisfies L,
 
+  /** Perfil del currículum (web, PDF y Word): presenta, no pide. */
+  cvProfile: {
+    es: 'Estudiante de 2.º año de Técnico Superior en Análisis de Sistemas (ISIV), con promedio general de 8,40, y del curso de Help Desk de la UTN. Formación en programación (Python y Visual Basic .NET), bases de datos y soporte técnico de Nivel 1. Desarrollo proyectos propios de principio a fin —un videojuego para iPhone y Android y una aplicación web— con foco en probar, encontrar errores y dejarlos resueltos. Más de 8 años como encargado de comercio, coordinando un equipo y atendiendo clientes a diario.',
+    en: '2nd-year Higher Technical Degree in Systems Analysis student (ISIV), with an overall GPA of 8.40, currently taking the UTN Help Desk course. Trained in programming (Python and Visual Basic .NET), databases and Tier 1 IT support. I build my own projects end to end — a game for iPhone and Android and a web app — with a focus on testing, finding bugs and fixing them. Over 8 years as a store supervisor, leading a team and serving customers every day.',
+  } satisfies L,
   availability: {
     es: 'Disponible para trabajo remoto, jornada completa',
     en: 'Available for full-time remote work',

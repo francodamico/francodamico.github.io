@@ -9,7 +9,6 @@ import About from '../../views/About.astro';
 import Education from '../../views/Education.astro';
 import Experience from '../../views/Experience.astro';
 import Skills from '../../views/Skills.astro';
-import AI from '../../views/AI.astro';
 import Projects from '../../views/Projects.astro';
 import ProjectDetail from '../../views/ProjectDetail.astro';
 import Coursework from '../../views/Coursework.astro';
@@ -43,7 +42,6 @@ const meta: Record<string, { title?: string; description: string }> = {
   education: { title: u('education', lang), description: es ? 'Analista de Sistemas en el ISIV, curso de Help Desk de la UTN y formación complementaria.' : 'Systems Analyst degree at ISIV, UTN Help Desk course and additional training.' },
   experience: { title: u('experience', lang), description: es ? 'Experiencia laboral y competencias transferibles a IT.' : 'Work experience and skills that transfer to IT.' },
   skills: { title: u('skills', lang), description: es ? 'Programación, bases de datos, soporte técnico, testing y más.' : 'Programming, databases, IT support, testing and more.' },
-  ai: { title: u('ai', lang), description: es ? 'Uso práctico y responsable de inteligencia artificial generativa.' : 'Practical, responsible use of generative AI.' },
   projects: { title: u('projects', lang), description: es ? 'Tower of the Last Rune y Filevo: estudios de caso.' : 'Tower of the Last Rune and Filevo: case studies.' },
   contact: { title: u('contact', lang), description: es ? 'Contacto profesional de Franco Damico.' : 'Professional contact for Franco Damico.' },
   cv: { title: u('cv', lang), description: es ? 'Currículum de Franco Damico en PDF.' : 'Franco Damico’s résumé in PDF.' },
@@ -60,7 +58,6 @@ const m = project
   {key === 'education' && <Education lang={lang} />}
   {key === 'experience' && <Experience lang={lang} />}
   {key === 'skills' && <Skills lang={lang} />}
-  {key === 'ai' && <AI lang={lang} />}
   {key === 'projects' && <Projects lang={lang} />}
   {key === 'contact' && <Contact lang={lang} />}
   {key === 'cv' && <CV lang={lang} />}

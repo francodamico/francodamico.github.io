@@ -55,4 +55,4 @@ Cada cambio que llega a la rama `main` se publica automáticamente.
 
 ---
 
-<sub>Diseño y desarrollo: Franco Damico, con asistencia de inteligencia artificial.</sub>
+

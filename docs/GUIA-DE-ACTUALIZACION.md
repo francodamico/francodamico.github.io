@@ -60,7 +60,6 @@ Todo tu contenido está en la carpeta **`src/data/`**. No hace falta tocar el di
 | Carrera, cursos, trabajos prácticos   | `src/data/education.ts`    |
 | Experiencia laboral                   | `src/data/experience.ts`   |
 | Conocimientos técnicos                | `src/data/skills.ts`       |
-| Inteligencia artificial aplicada      | `src/data/ai.ts`           |
 | Proyectos (Vertical Dungeon, Filevo)  | `src/data/projects.ts`     |
 | Textos de "Sobre mí"                  | `src/views/About.astro`    |
 

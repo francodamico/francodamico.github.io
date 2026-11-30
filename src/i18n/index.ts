@@ -28,7 +28,6 @@ const staticRoutes = {
   education: { es: 'formacion', en: 'education' },
   experience: { es: 'experiencia', en: 'experience' },
   skills: { es: 'conocimientos', en: 'skills' },
-  ai: { es: 'conocimientos/inteligencia-artificial', en: 'skills/applied-ai' },
   projects: { es: 'proyectos', en: 'projects' },
   contact: { es: 'contacto', en: 'contact' },
   cv: { es: 'curriculum', en: 'resume' },

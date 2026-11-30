@@ -15,7 +15,6 @@ const ui = {
   education: { es: 'Formación', en: 'Education' },
   experience: { es: 'Experiencia', en: 'Experience' },
   skills: { es: 'Conocimientos', en: 'Skills' },
-  ai: { es: 'IA aplicada', en: 'Applied AI' },
   projects: { es: 'Proyectos', en: 'Projects' },
   contact: { es: 'Contacto', en: 'Contact' },
   cv: { es: 'Currículum', en: 'Résumé' },

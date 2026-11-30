@@ -148,8 +148,8 @@ export const projects: Project[] = [
     },
     tech: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'pdf-lib', 'PDF.js', 'Tesseract.js', 'LibreOffice', 'Ghostscript'],
     role: {
-      es: ['Idea y definición del producto', 'Planificación de herramientas y alcance', 'Desarrollo asistido por IA', 'Revisión crítica con un segundo asistente', 'Pruebas funcionales y detección de errores'],
-      en: ['Product idea and definition', 'Tool planning and scope', 'AI-assisted development', 'Critical review with a second assistant', 'Functional testing and bug detection'],
+      es: ['Idea y definición del producto', 'Planificación de herramientas y alcance', 'Desarrollo con apoyo de herramientas de IA', 'Pruebas funcionales y detección de errores'],
+      en: ['Product idea and definition', 'Tool planning and scope', 'Development supported by AI tools', 'Functional testing and bug detection'],
     },
     results: {
       es: ['Versión 1 en desarrollo avanzado, ejecutándose en entorno local', 'Pendiente: pruebas integrales (QA) y publicación'],

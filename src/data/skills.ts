@@ -98,6 +98,17 @@ export const skillGroups: SkillGroup[] = [
       en: ['Windows', 'Linux', 'macOS', 'Development environment setup', 'Advanced Excel (data analysis)', 'Advanced Word', 'Google Workspace'],
     },
   },
+  {
+    id: 'ai',
+    mark: 'IA',
+    name: { es: 'Herramientas de IA', en: 'AI tools' },
+    level: 'applied',
+    items: { es: ['Claude', 'ChatGPT', 'Gemini'], en: ['Claude', 'ChatGPT', 'Gemini'] },
+    evidence: {
+      es: 'Manejo de IA generativa como herramienta de trabajo: búsqueda de información, documentación y agilización de tareas.',
+      en: 'Generative AI as a working tool: research, documentation and speeding up everyday tasks.',
+    },
+  },
 ];
 
 export const levelLabel: Record<SkillLevel, L> = {

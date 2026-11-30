@@ -1,10 +1,8 @@
 ---
 import PageHead from '../components/PageHead.astro';
-import Icon from '../components/Icon.astro';
 import ContactBand from '../components/ContactBand.astro';
-import { href, type Lang } from '../i18n';
+import type { Lang } from '../i18n';
 import { skillGroups, levelLabel } from '../data/skills';
-import { aiTools } from '../data/ai';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -37,17 +35,6 @@ const es = lang === 'es';
       </article>
     ))}
 
-    <article class="card card--link skill ai" data-reveal>
-      <header>
-        <span class="mark" aria-hidden="true">IA</span>
-        <div>
-          <h2><a class="cover" href={href('ai', lang)}>{es ? 'Inteligencia artificial aplicada' : 'Applied artificial intelligence'}</a></h2>
-          <p class="level applied"><span class="lv applied"></span>{levelLabel.applied[lang]}</p>
-        </div>
-      </header>
-      <ul class="tags">{aiTools.map((t) => <li class="tag">{t}</li>)}</ul>
-      <span class="link-arrow">{es ? 'Cómo la aplico' : 'How I use it'} <Icon name="arrow" /></span>
-    </article>
   </div>
 </section>
 
@@ -76,5 +63,4 @@ const es = lang === 'es';
   }
   .skill:hover .mark { background: var(--accent); color: var(--bg); border-color: var(--accent); transform: rotate(-4deg); }
   .evidence { font-size: 0.88rem; color: var(--muted); padding-top: 0.9rem; border-top: 1px dashed var(--line); }
-  .ai { background: radial-gradient(80% 120% at 100% 0%, var(--accent-soft), transparent 60%), var(--surface); }
 </style>

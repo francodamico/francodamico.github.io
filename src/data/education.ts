@@ -22,7 +22,7 @@ export const degree = {
     { label: { es: 'Tercer año', en: 'Third year' }, status: 'upcoming', note: { es: 'A cursar en 2027', en: 'Scheduled for 2027' } },
   ] as { label: L; status: Status; note?: L }[],
   /** Cuando tengas el promedio oficial, escribilo entre comillas, por ejemplo '8,50'. */
-  average: '',
+  average: '8,40',
   areas: {
     es: ['Fundamentos de programación', 'Lógica y algoritmos', 'Programación en Python', 'Visual Basic .NET y Windows Forms', 'Bases de datos I y II', 'Arquitectura de computadoras', 'Sistemas de información'],
     en: ['Programming fundamentals', 'Logic and algorithms', 'Python programming', 'Visual Basic .NET and Windows Forms', 'Databases I and II', 'Computer architecture', 'Information systems'],

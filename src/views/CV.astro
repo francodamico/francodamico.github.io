@@ -20,6 +20,11 @@ const pdf = (l: Lang) => asset(`cv/Franco-Damico-CV-${l.toUpperCase()}.pdf`);
 const portfolio = new URL(href('home', lang), Astro.site);
 const showPortfolio = !['localhost', '127.0.0.1'].includes(portfolio.hostname);
 const current = degree.years.find((y) => y.status === 'in-progress');
+const cvWork: Record<string, { tech: string; es: string; en: string }> = {
+  'gestor-de-tareas': { tech: 'Python', es: 'Programa de consola para organizar tareas, con menú, validación de cada dato ingresado y guardado en archivo CSV. Se puede probar desde el portafolio.', en: 'Console app to organize tasks, with a menu, validation of every input and CSV storage. Runnable from the portfolio.' },
+  'lavafacil-express': { tech: 'Visual Basic .NET · Windows Forms', es: 'Aplicación de escritorio para gestionar los turnos de un lavadero de autos: validación de datos y patentes, agenda de turnos y bajas con confirmación.', en: 'Desktop app to manage a car wash’s appointments: data and license-plate validation, appointment calendar and confirmed cancellations.' },
+  biblioteca: { tech: 'Visual Basic .NET · SQLite', es: 'Aplicación de escritorio con base de datos para administrar libros, préstamos y devoluciones, con historial y control de integridad.', en: 'Desktop app with a database to manage books, loans and returns, with history and integrity checks.' },
+};
 const statusText = (s: string) => s === 'completed' ? (es ? 'Completado' : 'Completed') : s === 'in-progress' ? (es ? 'En curso' : 'In progress') : (es ? 'Próximo' : 'Upcoming');
 ---
 <section class="container cv-top no-print">
@@ -35,7 +40,7 @@ const statusText = (s: string) => s === 'completed' ? (es ? 'Completado' : 'Comp
 <article class="paper" aria-label={u('cv', lang)}>
   <header class="cv-head">
     <h1 class="cv-name">{site.name}</h1>
-    <p class="cv-role">{site.role[lang]} · {es ? 'Soporte técnico · Desarrollo de software' : 'IT support · Software development'}</p>
+    <p class="cv-role">{es ? 'Estudiante de Análisis de Sistemas (ISIV) · Help Desk (UTN)' : 'Systems Analysis student (ISIV) · Help Desk (UTN)'}</p>
     <p class="cv-contact">
       <span>{site.location[lang]}</span>
       {site.phone && <span>{site.phone}</span>}
@@ -50,58 +55,61 @@ const statusText = (s: string) => s === 'completed' ? (es ? 'Completado' : 'Comp
 
   <section>
     <h2>{es ? 'Perfil profesional' : 'Professional profile'}</h2>
-    <p>{site.summary[lang]} {es ? `Busco mi primera oportunidad remota en ${site.lookingFor.es.join(', ').replace(/, ([^,]*)$/, ' o $1')}.` : `Looking for my first remote role in ${site.lookingFor.en.join(', ').replace(/, ([^,]*)$/, ' or $1')}.`}</p>
+    <p>{site.cvProfile[lang]}</p>
   </section>
 
   <section>
     <h2>{es ? 'Proyectos' : 'Projects'}</h2>
     {projects.map((p) => (
       <div class="item">
-        <div class="row"><h3>{p.name} — {p.category[lang]}{p.studio && ` · ${p.studio}`}</h3><span class="date">{p.status[lang]}</span></div>
-        <p>{p.solution[lang]}</p>
+        <div class="row"><h3>{p.name} <span class="kind">— {p.category[lang]}</span></h3><span class="date">{p.status[lang]}</span></div>
+        <p>{p.solution[lang]}{p.studio && (es ? ` Desarrollado en ${p.studio}.` : ` Built at ${p.studio}.`)}</p>
         <p class="tech">{es ? 'Tecnologías' : 'Technologies'}: {p.tech.join(', ')}.</p>
       </div>
     ))}
-    <div class="item">
-      <div class="row"><h3>{es ? 'Proyectos de la carrera' : 'Degree projects'} — {degree.short[lang]} ({degree.institution})</h3><span class="date">{es ? 'Código en GitHub' : 'Code on GitHub'}</span></div>
-      <ul class="bullets">
-        {coursework.map((w) => <li><strong>{w.product ?? w.name[lang]}</strong> ({w.kind[lang].split(' · ').pop()}): {w.summary[lang].split(/[.:]/)[0]}.</li>)}
-      </ul>
-    </div>
+  </section>
+
+  <section>
+    <h2>{es ? `Trabajos de la carrera — ${degree.institution}` : `Degree coursework — ${degree.institution}`}</h2>
+    {coursework.map((w) => (
+      <div class="item">
+        <div class="row"><h3>{w.product ?? w.name[lang]} <span class="kind">— {cvWork[w.slug]?.tech ?? w.kind[lang]}</span></h3><span class="date">{w.kind[lang].split(' · ')[0]}</span></div>
+        <p>{cvWork[w.slug]?.[lang] ?? w.summary[lang]}{w.code && <> <a class="code" href={w.code}>{es ? 'Ver código' : 'View code'}</a></>}</p>
+      </div>
+    ))}
   </section>
 
   <section>
     <h2>{es ? 'Habilidades técnicas' : 'Technical skills'}</h2>
     <ul class="plain">
       {skillGroups.map((g) => <li><strong>{g.name[lang]}{g.level === 'learning' && (es ? ' (en formación)' : ' (learning)')}:</strong> {g.items[lang].join(', ')}.</li>)}
-      <li><strong>{es ? 'Inteligencia artificial' : 'Artificial intelligence'}:</strong> {es ? 'desarrollo asistido, depuración de código y optimización de flujos de trabajo con Claude, ChatGPT y Gemini.' : 'AI-assisted development, debugging and workflow optimization with Claude, ChatGPT and Gemini.'}</li>
     </ul>
   </section>
 
   <section>
     <h2>{es ? 'Educación y cursos' : 'Education & courses'}</h2>
     <div class="item">
-      <div class="row"><h3>{degree.title[lang]} — {degree.institution}</h3><span class="date">{degree.period}</span></div>
-      <p>{current ? (es ? `Cursando ${current.label.es.toLowerCase()}.` : `Currently in ${current.label.en.toLowerCase()}.`) : ''}{degree.average && (es ? ` Promedio: ${degree.average}.` : ` GPA: ${degree.average}.`)}</p>
+      <div class="row"><h3>{degree.title[lang]} <span class="kind">— {degree.institution}</span></h3><span class="date">{degree.period}</span></div>
+      <p>{current ? (es ? `Cursando ${current.label.es.toLowerCase()}` : `Currently in ${current.label.en.toLowerCase()}`) : ''}{degree.average && <> · <strong>{es ? 'Promedio general' : 'Overall GPA'}: {es ? degree.average : degree.average.replace(',', '.')}</strong></>}.</p>
+      <p class="tech">{es ? 'Formación en' : 'Coursework in'}: {degree.areas[lang].join(', ')}.</p>
     </div>
     {courses.map((c) => (
       <div class="item">
-        <div class="row"><h3>{c.name[lang]} — {c.institution}</h3><span class="date">{c.date ? `${c.date} · ` : ''}{c.noCertificate ? u('noCertificate', lang) : statusText(c.status)}</span></div>
+        <div class="row"><h3>{c.name[lang]} <span class="kind">— {c.institution.replace(/^UTN — /, '')}</span></h3><span class="date">{c.date ? `${c.date} · ` : ''}{c.noCertificate ? (es ? 'Aprobado' : 'Passed') : statusText(c.status)}</span></div>
         <p>{c.learned[lang].join(' · ')}.</p>
       </div>
     ))}
-    {secondary.map((s) => (
-      <div class="item">
-        <div class="row"><h3>{s.title[lang]} — {s.institution}</h3><span class="date">{s.period}</span></div>
-      </div>
-    ))}
+    <div class="item">
+      <div class="row"><h3>{es ? 'Educación secundaria' : 'Secondary education'} <span class="kind">— {secondary[0].institution.replace(/ — .*/, '')}</span></h3><span class="date">{secondary[secondary.length - 1].period}</span></div>
+      <p>{[...secondary].reverse().map((x) => `${x.title[lang]} (${x.period})`).join(' · ')}.</p>
+    </div>
   </section>
 
   <section>
     <h2>{es ? 'Experiencia laboral' : 'Work experience'}</h2>
     {jobs.map((j) => (
       <div class="item">
-        <div class="row"><h3>{j.role[lang]} — {j.company}, {j.place}</h3><span class="date">{j.start} – {j.end ?? u('present', lang)}</span></div>
+        <div class="row"><h3>{j.role[lang]} <span class="kind">— {j.company}, {j.place}</span></h3><span class="date">{j.start} – {j.end ?? u('present', lang)}</span></div>
         <p>{j.summary[lang]}</p>
         <ul class="bullets">{j.responsibilities[lang].map((r) => <li>{r}</li>)}</ul>
       </div>
@@ -149,6 +157,8 @@ const statusText = (s: string) => s === 'completed' ? (es ? 'Completado' : 'Comp
   .bullets { padding-left: 1.1rem; margin-top: 0.3rem; color: #2d353b; }
   .bullets strong { color: #1a1f24; font-weight: 650; }
   .tech { color: #46525b !important; font-size: 0.95em; }
+  .kind { font-weight: 500; color: #46525b; }
+  .code { color: #0f5a66 !important; font-weight: 600; white-space: nowrap; }
   @media (max-width: 560px) { .row { flex-direction: column; gap: 0; } }
 
   @media print {
