@@ -1,32 +1,121 @@
 ---
 /**
  * Currículum en una sola columna, con texto real (compatible con sistemas ATS).
- * El PDF descargable es el currículum oficial (public/Franco-Damico.pdf).
- * Para actualizarlo, reemplazá ese archivo por el nuevo PDF.
+ *
+ * El currículum oficial es el PDF (public/Franco-Damico.pdf). El texto de esta
+ * página reproduce ese PDF tal cual, sin agregados: si se cambia el PDF, hay que
+ * actualizar también el contenido de `cv` acá abajo, en español y en inglés.
  */
 import Icon from '../components/Icon.astro';
-import { asset, href, type Lang } from '../i18n';
+import { asset, type Lang } from '../i18n';
 import { u } from '../i18n/ui';
-import { site } from '../data/site';
-import { degree, secondary, courses, coursework } from '../data/education';
-import { jobs } from '../data/experience';
-import { projects } from '../data/projects';
-import { skillGroups } from '../data/skills';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const es = lang === 'es';
 const pdf = asset('Franco-Damico.pdf');
-const portfolio = new URL(href('home', lang), Astro.site);
-const showPortfolio = !['localhost', '127.0.0.1'].includes(portfolio.hostname);
-const current = degree.years.find((y) => y.status === 'in-progress');
-const lastDone = [...degree.years].reverse().find((y) => y.status === 'completed');
-const cvWork: Record<string, { tech: string; es: string; en: string }> = {
-  'gestor-de-tareas': { tech: 'Python', es: 'Programa de consola para organizar tareas, con menú, validación de cada dato ingresado y guardado en archivo CSV. Se puede probar desde el portafolio.', en: 'Console app to organize tasks, with a menu, validation of every input and CSV storage. Runnable from the portfolio.' },
-  'lavafacil-express': { tech: 'Visual Basic .NET · Windows Forms', es: 'Aplicación de escritorio para gestionar los turnos de un lavadero de autos: validación de datos y patentes, agenda de turnos y bajas con confirmación.', en: 'Desktop app to manage a car wash’s appointments: data and license-plate validation, appointment calendar and confirmed cancellations.' },
-  biblioteca: { tech: 'Visual Basic .NET · SQLite', es: 'Aplicación de escritorio con base de datos para administrar libros, préstamos y devoluciones, con historial y control de integridad.', en: 'Desktop app with a database to manage books, loans and returns, with history and integrity checks.' },
+
+const contact = {
+  name: 'Franco Damico',
+  location: { es: 'Capitán Sarmiento, Buenos Aires, Argentina', en: 'Capitán Sarmiento, Buenos Aires, Argentina' },
+  phone: '+54 9 2474 40-9524',
+  email: 'fabiandamico1999@gmail.com',
+  links: [
+    { text: 'francodamico.github.io', url: 'https://francodamico.github.io' },
+    { text: 'linkedin.com/in/franco-damico', url: 'https://www.linkedin.com/in/franco-damico' },
+    { text: 'github.com/francodamico', url: 'https://github.com/francodamico' },
+  ],
 };
-const statusText = (s: string) => s === 'completed' ? (es ? 'Completado' : 'Completed') : s === 'in-progress' ? (es ? 'En curso' : 'In progress') : (es ? 'Próximo' : 'Upcoming');
+
+const cv = {
+  es: {
+    profileTitle: 'Perfil profesional',
+    profile: 'Estudiante de Técnico Superior en Análisis de Sistemas (ISIV), con los dos primeros años aprobados y un promedio general de 8,40. Completé el curso de Help Desk (soporte técnico Nivel 1) de la UTN. Tengo formación en programación, bases de datos y soporte técnico, y desarrollo proyectos propios de principio a fin. Más de 10 años como encargado de comercio, coordinando equipos y atendiendo clientes.',
+    projectsTitle: 'Proyectos',
+    projectsNote: 'Ver detalle, capturas y código en',
+    projectsUrl: { text: 'francodamico.github.io/es/proyectos', url: 'https://francodamico.github.io/es/proyectos/' },
+    techLabel: 'Tecnologías',
+    projects: [
+      { name: 'Tower of the Last Rune', kind: 'Videojuego para iPhone y Android', status: 'En preparación para la App Store', tech: 'HTML5, JavaScript, Canvas 2D, Capacitor, Firebase, Codemagic.' },
+      { name: 'Filevo', kind: 'Aplicación web para documentos PDF, Word y Excel', status: 'En desarrollo', tech: 'Next.js, React, TypeScript, Tailwind CSS, pdf-lib, PDF.js, Tesseract.js.' },
+    ],
+    courseworkTitle: 'Trabajos de la carrera (ISIV)',
+    coursework: [
+      'Gestor de tareas: Python, manejo de archivos CSV.',
+      'LavaFácil Express (turnos para un lavadero de autos): Visual Basic .NET, Windows Forms.',
+      'Gestión de préstamos de una biblioteca: Visual Basic .NET, SQLite, SQL.',
+    ],
+    skillsTitle: 'Habilidades técnicas',
+    skills: [
+      ['Programación', 'Python, Visual Basic .NET (Windows Forms), HTML5, CSS3, JavaScript.'],
+      ['Bases de datos', 'SQL, SQLite, modelado relacional, consultas parametrizadas, Firebase (Firestore).'],
+      ['Soporte técnico', 'Mesa de ayuda N1, gestión de tickets, diagnóstico, derivación a N2 y cierre.'],
+      ['Herramientas', 'Git, GitHub, WordPress (WooCommerce), Windows, Linux, Paquete Office avanzado.'],
+      ['Inteligencia Artificial', 'manejo avanzado de Claude, ChatGPT y Gemini.'],
+      ['Idiomas', 'Español (nativo), Inglés (básico).'],
+    ],
+    educationTitle: 'Educación y cursos',
+    education: [
+      { title: 'Técnico Superior en Análisis de Sistemas – ISIV', date: '2025 – Actualidad', detail: 'Instituto Superior de Informática Virasoro · Segundo año finalizado · Promedio: 8,40' },
+      { title: 'Universidad Tecnológica Nacional (UTN) – Curso de Help Desk', date: '2026 · Completado' },
+      { title: 'Platzi – Ruta de Desarrollo Web y Fundamentos', date: '2019 – 2025', detail: 'Frontend Developer, Asincronismo con JavaScript, Fundamentos de Bases de Datos, Arquitectura de Computadoras, Excel y Word Avanzado.' },
+      { title: 'Curso de WordPress – Sitios web y tiendas online con WooCommerce', date: 'Aprobado' },
+      { title: 'EES N.º 2 – Itinerario formativo «Asistencia en Informática»', date: '2014 – 2016' },
+    ],
+    experienceTitle: 'Experiencia laboral',
+    jobs: [
+      { title: 'Autoservicio 5 Hermanos – Encargado', date: '2016 – 2026', bullets: [
+        'Supervisión, coordinación diaria y liderazgo de un equipo de seis personas.',
+        'Atención al cliente, resolución ágil de imprevistos y toma de decisiones.',
+        'Control de stock, recepción de mercadería, tareas administrativas y uso del sistema de gestión.',
+      ] },
+    ],
+  },
+  en: {
+    profileTitle: 'Professional profile',
+    profile: 'Student of the Systems Analysis associate degree (ISIV), with the first two years passed and an overall GPA of 8.40. I completed UTN’s Help Desk course (Level 1 technical support). I have training in programming, databases and technical support, and I build my own projects from start to finish. More than 10 years as a store manager, coordinating teams and serving customers.',
+    projectsTitle: 'Projects',
+    projectsNote: 'Details, screenshots and code at',
+    projectsUrl: { text: 'francodamico.github.io/en/projects', url: 'https://francodamico.github.io/en/projects/' },
+    techLabel: 'Technologies',
+    projects: [
+      { name: 'Tower of the Last Rune', kind: 'Video game for iPhone and Android', status: 'Being prepared for the App Store', tech: 'HTML5, JavaScript, Canvas 2D, Capacitor, Firebase, Codemagic.' },
+      { name: 'Filevo', kind: 'Web application for PDF, Word and Excel documents', status: 'In development', tech: 'Next.js, React, TypeScript, Tailwind CSS, pdf-lib, PDF.js, Tesseract.js.' },
+    ],
+    courseworkTitle: 'Degree coursework (ISIV)',
+    coursework: [
+      'Task manager: Python, CSV file handling.',
+      'LavaFácil Express (car wash booking system): Visual Basic .NET, Windows Forms.',
+      'Library loan management: Visual Basic .NET, SQLite, SQL.',
+    ],
+    skillsTitle: 'Technical skills',
+    skills: [
+      ['Programming', 'Python, Visual Basic .NET (Windows Forms), HTML5, CSS3, JavaScript.'],
+      ['Databases', 'SQL, SQLite, relational modeling, parameterized queries, Firebase (Firestore).'],
+      ['Technical support', 'Level 1 help desk, ticket management, diagnosis, escalation to Level 2 and closure.'],
+      ['Tools', 'Git, GitHub, WordPress (WooCommerce), Windows, Linux, advanced Microsoft Office.'],
+      ['Artificial Intelligence', 'advanced use of Claude, ChatGPT and Gemini.'],
+      ['Languages', 'Spanish (native), English (basic).'],
+    ],
+    educationTitle: 'Education & courses',
+    education: [
+      { title: 'Systems Analysis associate degree – ISIV', date: '2025 – Present', detail: 'Instituto Superior de Informática Virasoro · Second year completed · GPA: 8.40' },
+      { title: 'Universidad Tecnológica Nacional (UTN) – Help Desk course', date: '2026 · Completed' },
+      { title: 'Platzi – Web Development and Fundamentals path', date: '2019 – 2025', detail: 'Frontend Developer, Asynchronous JavaScript, Database Fundamentals, Computer Architecture, Advanced Excel and Word.' },
+      { title: 'WordPress course – Websites and online stores with WooCommerce', date: 'Passed' },
+      { title: 'EES N.º 2 – “IT Assistance” vocational track', date: '2014 – 2016' },
+    ],
+    experienceTitle: 'Work experience',
+    jobs: [
+      { title: 'Autoservicio 5 Hermanos – Store manager', date: '2016 – 2026', bullets: [
+        'Supervision, daily coordination and leadership of a six-person team.',
+        'Customer service, quick resolution of unexpected issues and decision-making.',
+        'Stock control, goods receiving, administrative tasks and use of the management system.',
+      ] },
+    ],
+  },
+};
+const c = cv[lang];
 ---
 <section class="container cv-top no-print">
   <p class="eyebrow">{u('cv', lang)}</p>
@@ -39,86 +128,61 @@ const statusText = (s: string) => s === 'completed' ? (es ? 'Completado' : 'Comp
 
 <article class="paper" aria-label={u('cv', lang)}>
   <header class="cv-head">
-    <h1 class="cv-name">{site.name}</h1>
-    <p class="cv-role">{es ? 'Estudiante de Análisis de Sistemas (ISIV) · Help Desk (UTN)' : 'Systems Analysis student (ISIV) · Help Desk (UTN)'}</p>
+    <h1 class="cv-name">{contact.name}</h1>
     <p class="cv-contact">
-      <span>{site.location[lang]}</span>
-      {site.phone && <span>{site.phone}</span>}
-      <span><a href={`mailto:${site.email}`}>{site.email}</a></span>
+      <span>{contact.location[lang]}</span>
+      <span>{contact.phone}</span>
+      <span><a href={`mailto:${contact.email}`}>{contact.email}</a></span>
     </p>
     <p class="cv-contact">
-      {showPortfolio && <span>{es ? 'Portafolio' : 'Portfolio'}: <a href={portfolio.href}>{portfolio.host}{portfolio.pathname.replace(/\/(es|en)\/$/, '').replace(/\/$/, '')}</a></span>}
-      {site.github && <span>GitHub: <a href={site.github}>{site.github.replace(/^https?:\/\//, '')}</a></span>}
-      {site.linkedin && <span>LinkedIn: <a href={site.linkedin}>{site.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a></span>}
+      {contact.links.map((l) => <span><a href={l.url}>{l.text}</a></span>)}
     </p>
   </header>
 
   <section>
-    <h2>{es ? 'Perfil profesional' : 'Professional profile'}</h2>
-    <p>{site.cvProfile[lang]}</p>
+    <h2>{c.profileTitle}</h2>
+    <p>{c.profile}</p>
   </section>
 
   <section>
-    <h2>{es ? 'Proyectos' : 'Projects'}</h2>
-    {projects.map((p) => (
+    <h2>{c.projectsTitle} <span class="h2-note">· {c.projectsNote} <a href={c.projectsUrl.url}>{c.projectsUrl.text}</a></span></h2>
+    {c.projects.map((p) => (
       <div class="item">
-        <div class="row"><h3>{p.name} <span class="kind">— {p.category[lang]}</span></h3><span class="date">{p.status[lang]}</span></div>
-        <p>{p.solution[lang]}{p.studio && (es ? ` Desarrollado en ${p.studio}.` : ` Built at ${p.studio}.`)}</p>
-        <p class="tech">{es ? 'Tecnologías' : 'Technologies'}: {p.tech.join(', ')}.</p>
+        <div class="row"><h3>{p.name} <span class="kind">– {p.kind}</span></h3><span class="date">{p.status}</span></div>
+        <p class="tech">{c.techLabel}: {p.tech}</p>
       </div>
     ))}
+    <div class="item">
+      <h3>{c.courseworkTitle}</h3>
+      <ul class="bullets">{c.coursework.map((w) => <li>{w}</li>)}</ul>
+    </div>
   </section>
 
   <section>
-    <h2>{es ? `Trabajos de la carrera — ${degree.institution}` : `Degree coursework — ${degree.institution}`}</h2>
-    {coursework.map((w) => (
-      <div class="item">
-        <div class="row"><h3>{w.product ?? w.name[lang]} <span class="kind">— {cvWork[w.slug]?.tech ?? w.kind[lang]}</span></h3><span class="date">{w.kind[lang].split(' · ')[0]}</span></div>
-        <p>{cvWork[w.slug]?.[lang] ?? w.summary[lang]}{w.code && <> <a class="code" href={w.code}>{es ? 'Ver código' : 'View code'}</a></>}</p>
-      </div>
-    ))}
-  </section>
-
-  <section>
-    <h2>{es ? 'Habilidades técnicas' : 'Technical skills'}</h2>
+    <h2>{c.skillsTitle}</h2>
     <ul class="plain">
-      {skillGroups.map((g) => <li><strong>{g.name[lang]}{g.level === 'learning' && (es ? ' (en formación)' : ' (learning)')}:</strong> {g.items[lang].join(', ')}.</li>)}
+      {c.skills.map(([name, items]) => <li><strong>{name}:</strong> {items}</li>)}
     </ul>
   </section>
 
   <section>
-    <h2>{es ? 'Educación y cursos' : 'Education & courses'}</h2>
-    <div class="item">
-      <div class="row"><h3>{degree.title[lang]} <span class="kind">— {degree.institution}</span></h3><span class="date">{degree.period}</span></div>
-      <p>{current ? (es ? `${current.note?.es ?? 'Cursando'} ${current.label.es.toLowerCase()}` : `${current.note?.en ?? 'In'} ${current.label.en.toLowerCase()}`) : lastDone ? (es ? `${lastDone.label.es} finalizado` : `${lastDone.label.en} completed`) : ''}{degree.average && <> · <strong>{es ? 'Promedio general' : 'Overall GPA'}: {es ? degree.average : degree.average.replace(',', '.')}</strong></>}.</p>
-      <p class="tech">{es ? 'Formación en' : 'Coursework in'}: {degree.areas[lang].join(', ')}.</p>
-    </div>
-    {courses.map((c) => (
+    <h2>{c.educationTitle}</h2>
+    {c.education.map((e) => (
       <div class="item">
-        <div class="row"><h3>{c.name[lang]} <span class="kind">— {c.institution.replace(/^UTN — /, '')}</span></h3><span class="date">{c.statusLabel ? c.statusLabel[lang] : <>{c.date ? `${c.date} · ` : ''}{c.noCertificate ? (es ? 'Aprobado' : 'Passed') : statusText(c.status)}</>}</span></div>
-        <p>{c.learned[lang].join(' · ')}.</p>
-      </div>
-    ))}
-    <div class="item">
-      <div class="row"><h3>{es ? 'Educación secundaria' : 'Secondary education'} <span class="kind">— {secondary[0].institution.replace(/ — .*/, '')}</span></h3><span class="date">{secondary[secondary.length - 1].period}</span></div>
-      <p>{[...secondary].reverse().map((x) => `${x.title[lang]} (${x.period})`).join(' · ')}.</p>
-    </div>
-  </section>
-
-  <section>
-    <h2>{es ? 'Experiencia laboral' : 'Work experience'}</h2>
-    {jobs.map((j) => (
-      <div class="item">
-        <div class="row"><h3>{j.role[lang]} <span class="kind">— {j.company}, {j.place}</span></h3><span class="date">{j.start} – {j.end ?? u('present', lang)}</span></div>
-        <p>{j.summary[lang]}</p>
-        <ul class="bullets">{j.responsibilities[lang].map((r) => <li>{r}</li>)}</ul>
+        <div class="row"><h3>{e.title}</h3><span class="date">{e.date}</span></div>
+        {e.detail && <p>{e.detail}</p>}
       </div>
     ))}
   </section>
 
   <section>
-    <h2>{u('languages', lang)}</h2>
-    <p>{site.languagesSpoken[lang].join(' · ')}</p>
+    <h2>{c.experienceTitle}</h2>
+    {c.jobs.map((j) => (
+      <div class="item">
+        <div class="row"><h3>{j.title}</h3><span class="date">{j.date}</span></div>
+        <ul class="bullets">{j.bullets.map((b) => <li>{b}</li>)}</ul>
+      </div>
+    ))}
   </section>
 </article>
 
@@ -158,6 +222,8 @@ const statusText = (s: string) => s === 'completed' ? (es ? 'Completado' : 'Comp
   .bullets strong { color: #1a1f24; font-weight: 650; }
   .tech { color: #46525b !important; font-size: 0.95em; }
   .kind { font-weight: 500; color: #46525b; }
+  .h2-note { font-weight: 500; letter-spacing: 0; text-transform: none; color: #46525b; }
+  .h2-note a { color: #0f5a66; }
   .code { color: #0f5a66 !important; font-weight: 600; white-space: nowrap; }
   @media (max-width: 560px) { .row { flex-direction: column; gap: 0; } }
 
