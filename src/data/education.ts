@@ -270,4 +270,68 @@ CREATE TABLE Prestamos (
     },
     code: 'https://github.com/francodamico/biblioteca-vbnet-sqlite',
   },
+  {
+    slug: 'mini-tienda',
+    name: { es: 'Sistema de gestión para una mini tienda', en: 'Management system for a small shop' },
+    product: 'Mini Tienda',
+    kind: { es: 'Trabajo práctico integrador · C# + MySQL', en: 'Capstone coursework · C# + MySQL' },
+    year: '2026',
+    summary: {
+      es: 'Aplicación de escritorio conectada a MySQL para administrar categorías, productos, clientes y ventas, con cálculo de totales, control de stock y validaciones en cada carga.',
+      en: 'Desktop application connected to MySQL to manage categories, products, customers and sales, with automatic totals, stock control and validation on every entry.',
+    },
+    problem: {
+      es: 'Una tienda minorista registra sus ventas en hojas de cálculo y no controla el stock. Necesita un sistema simple para llevar productos, categorías, clientes y ventas sin datos repetidos ni inconsistentes.',
+      en: 'A small retail shop tracks sales in spreadsheets and has no stock control. It needs a simple system for products, categories, customers and sales, with no duplicate or inconsistent data.',
+    },
+    solution: {
+      es: 'Una aplicación Windows Forms separada en capas: modelos que validan sus propios datos, clases de servicio que concentran el acceso a MySQL con consultas parametrizadas y transacciones, y formularios que solo muestran y reciben información.',
+      en: 'A layered Windows Forms application: models that validate their own data, service classes that hold all MySQL access with parameterized queries and transactions, and forms that only display and collect information.',
+    },
+    features: {
+      es: ['Alta, consulta, modificación y baja de categorías, productos, clientes y ventas', 'Venta con varios productos: el total se calcula solo y el stock se descuenta al guardar', 'No permite vender más unidades que el stock disponible', 'Toda la venta se guarda en una única transacción: si un paso falla, no cambia nada', 'Correo de cliente, nombre de categoría y nombre de producto sin repetidos', 'No deja eliminar una categoría con productos ni un cliente con ventas', 'Listado de productos con filas resaltadas según el stock', 'Si MySQL no responde, la aplicación lo explica y permite reintentar'],
+      en: ['Create, read, update and delete for categories, products, customers and sales', 'Multi-product sales: the total is computed automatically and stock is deducted on save', 'Cannot sell more units than the stock available', 'The whole sale is saved in a single transaction: if a step fails, nothing changes', 'No duplicate customer emails, category names or product names', 'Prevents deleting a category with products or a customer with sales', 'Product list with rows highlighted by stock level', 'If MySQL is unreachable, the app explains why and lets you retry'],
+    },
+    tech: ['C#', 'Windows Forms', 'MySQL', 'SQL', '.NET 10', 'Visual Studio'],
+    tests: {
+      es: ['Guardar un producto con los campos vacíos', 'Crear un cliente con un correo que ya existe', 'Intentar vender más unidades que el stock', 'Registrar una venta y comprobar que baja el stock', 'Eliminar una categoría que tiene productos', 'Abrir la aplicación con MySQL apagado'],
+      en: ['Save a product with empty fields', 'Create a customer with an email that already exists', 'Try to sell more units than the stock', 'Record a sale and check the stock goes down', 'Delete a category that has products', 'Open the application with MySQL stopped'],
+    },
+    run: {
+      es: ['Ejecutar en MySQL el script 01 de la carpeta BaseDeDatos.', 'Escribir la contraseña de MySQL en el archivo Conexion.cs (carpeta Services).', 'Abrir MiniTienda.sln con Visual Studio y presionar F5.'],
+      en: ['Run script 01 from the BaseDeDatos folder in MySQL.', 'Enter your MySQL password in the Conexion.cs file (Services folder).', 'Open MiniTienda.sln in Visual Studio and press F5.'],
+    },
+    snippet: {
+      title: { es: 'Descuento de stock dentro de la transacción', en: 'Stock deduction inside the transaction' },
+      lang: 'csharp',
+      code: `foreach (DetalleVenta item in venta.Detalle)
+{
+    // FOR UPDATE bloquea la fila hasta terminar la transacción.
+    mySqlCommand.Parameters.Clear();
+    mySqlCommand.CommandText = "SELECT nombre, precio, stock FROM Producto WHERE id = @ID FOR UPDATE";
+    mySqlCommand.Parameters.AddWithValue("@ID", item.ProductoId);
+    reader = mySqlCommand.ExecuteReader();
+    // ... se leen nombre, precio y stock ...
+
+    if (item.Cantidad > stock)
+    {
+        throw new ReglaDeNegocioException("Stock insuficiente de \\"" + nombre + "\\".");
+    }
+
+    mySqlCommand.Parameters.Clear();
+    mySqlCommand.CommandText = "UPDATE Producto SET stock = stock - @CANTIDAD WHERE id = @ID";
+    mySqlCommand.Parameters.AddWithValue("@CANTIDAD", item.Cantidad);
+    mySqlCommand.Parameters.AddWithValue("@ID", item.ProductoId);
+    mySqlCommand.ExecuteNonQuery();
+}`,
+    },
+    code: 'https://github.com/francodamico/minitienda-csharp-mysql',
+    images: [
+      { src: 'trabajos/mini-tienda/menu-principal.webp', alt: { es: 'Menú principal con el resumen del sistema', en: 'Main menu with the system summary' }, width: 608, height: 440 },
+      { src: 'trabajos/mini-tienda/productos.webp', alt: { es: 'Listado de productos con filas resaltadas según el stock', en: 'Product list with rows highlighted by stock level' }, width: 713, height: 447 },
+      { src: 'trabajos/mini-tienda/nueva-venta.webp', alt: { es: 'Registro de una venta con el total calculado', en: 'Recording a sale with the computed total' }, width: 639, height: 509 },
+      { src: 'trabajos/mini-tienda/validacion.webp', alt: { es: 'Validación de campos obligatorios al cargar un producto', en: 'Required-field validation when adding a product' }, width: 713, height: 447 },
+      { src: 'trabajos/mini-tienda/clientes.webp', alt: { es: 'Listado de clientes con buscador', en: 'Customer list with search' }, width: 654, height: 418 },
+    ],
+  },
 ];
