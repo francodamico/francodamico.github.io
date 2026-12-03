@@ -27,8 +27,8 @@ export const jobs: Job[] = [
     start: '2016',
     end: '2026',
     summary: {
-      es: 'Estuve a cargo de la operación diaria de un supermercado de cercanía y de la coordinación de un equipo de alrededor de seis personas.',
-      en: 'I was in charge of the daily operation of a neighborhood supermarket and of coordinating a team of about six people.',
+      es: 'Estuve a cargo de la operación diaria de un supermercado de cercanía y de la coordinación de un equipo de seis personas.',
+      en: 'I was in charge of the daily operation of a neighborhood supermarket and of coordinating a team of six people.',
     },
     responsibilities: {
       es: [
